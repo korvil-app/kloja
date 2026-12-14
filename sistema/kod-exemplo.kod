@@ -1,0 +1,4 @@
+# K-O.D no K.L — KORVIL Loja — foco: loja: produtos, pedidos e vendas
+K-CHAMAR ia="K.L — KORVIL Loja"
+K-EVOLUIR leve=sim sem-rolagem=sim faixa-topo=compacta
+K-SALVAR destino="sistema/" backup="Alfa" apagar=nunca duplicar=nunca
