@@ -1,0 +1,14 @@
+{
+ "ia": "K.L",
+ "foco": "loja: produtos, pedidos e vendas",
+ "sabe": [
+  "catálogo",
+  "pedidos",
+  "Pix e entrega"
+ ],
+ "aprende_de": [
+  "conversas com o dono",
+  "resultados das execuções",
+  "outras IAs via interligacao/ias.json"
+ ]
+}

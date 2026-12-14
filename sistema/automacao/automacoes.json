@@ -1,0 +1,10 @@
+{
+ "ia": "K.L",
+ "automacoes": [
+  {
+   "nome": "responder cliente e baixar estoque",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}
