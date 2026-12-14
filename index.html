@@ -181,6 +181,14 @@ footer.foot{text-align:center;color:var(--mut);font-size:12px;padding:28px 10px 
 .galMain{cursor:zoom-in}
 @media(min-width:900px){.coGrid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="K.L">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 <div id="app">
@@ -1624,5 +1632,6 @@ if(typeof module!=='undefined'&&module.exports){
     ADMIN_EMAIL:ADMIN_EMAIL,ADMIN_HASH:ADMIN_HASH,isAdminLogin:isAdminLogin};
 }
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
