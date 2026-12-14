@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K.L — KORVIL Loja</title>
+<meta name="description" content="K.L (KORVIL Loja): moda, tênis, tech, casa, beleza e esportes. Pague no Pix.">
+<meta name="theme-color" content="#0A0A0A">
+<style>
+:root{--bg:#0A0A0A;--bg2:#111114;--card:#16161b;--card2:#1c1c22;--line:#2a2a33;--txt:#f5f5f7;--mut:#a7a7b3;--or:#FF4D00;--or2:#ff7a33;--pur:#8b5cf6;--cy:#22d3ee;--gr:#22c55e;--rd:#ef4444;--r:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{background:radial-gradient(900px 420px at 85% -120px,rgba(255,77,0,.20),transparent 60%),radial-gradient(700px 380px at -10% 0,rgba(139,92,246,.14),transparent 55%),var(--bg);min-height:100dvh}
+a{color:var(--or2)}button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit}
+#app{max-width:1100px;margin:0 auto;padding:0 14px 104px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -14px;padding:10px 14px}
+.toprow{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.logoMark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--or),#b32e00);display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;box-shadow:0 0 22px rgba(255,77,0,.45);flex:none}
+.logo b{font-size:20px;letter-spacing:.5px}.logo b span{color:var(--or)}
+.logo small{display:block;color:var(--mut);font-size:11px;letter-spacing:2px}
+.iconBtn{margin-left:auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:18px;flex:none}
+.searchRow{display:flex;gap:8px;margin-top:10px}
+.searchRow input{flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:13px;color:var(--txt);padding:12px 14px;font-size:15px;outline:none}
+.searchRow input:focus{border-color:var(--or)}
+.micBtn{width:48px;border-radius:13px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:19px}
+.micBtn.listening{background:var(--or);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(255,77,0,.25)}}
+.hero{margin-top:16px;border:1px solid rgba(255,77,0,.45);border-radius:20px;padding:20px;background:linear-gradient(120deg,rgba(255,77,0,.20),rgba(139,92,246,.12) 60%,rgba(34,211,238,.10))}
+.hero h1{margin:0 0 6px;font-size:26px;line-height:1.15}.hero h1 span{color:var(--or)}
+.hero p{margin:0;color:#d8d8e0;font-size:14px;line-height:1.5}
+.couponTag{display:inline-block;margin-top:12px;background:#000;border:1px dashed var(--or);color:#ffb38f;border-radius:10px;padding:7px 11px;font-weight:700;font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:999px;padding:9px 15px;font-size:14px;font-weight:600}
+.chip.on{background:var(--or);border-color:var(--or);color:#fff;box-shadow:0 0 16px rgba(255,77,0,.4)}
+.toolsRow{display:flex;gap:8px;align-items:center;margin:12px 0 4px;flex-wrap:wrap}
+.toolsRow select{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:10px;font-size:14px}
+.toggle{display:flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:14px;font-weight:600}
+.countTxt{color:var(--mut);font-size:13px;margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:34px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.cardImg{position:relative;aspect-ratio:1/.82;background:#000;cursor:pointer}
+.cardImg img{width:100%;height:100%;object-fit:cover;display:block}
+.offBadge{position:absolute;top:8px;left:8px;background:var(--or);color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:4px 8px}
+.favBtn{position:absolute;top:6px;right:6px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.65);color:#fff;font-size:18px}
+.favBtn.on{color:#ff3b6b;border-color:#ff3b6b}
+.cardBody{padding:11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cardCat{color:var(--cy);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.cardName{font-weight:700;font-size:15px;line-height:1.25;cursor:pointer}
+.cardMeta{color:var(--mut);font-size:12px}
+.lowStock{color:#fbbf24;font-size:12px;font-weight:700}
+.oldPrice{color:var(--mut);text-decoration:line-through;font-size:13px}
+.price{font-size:19px;font-weight:900;color:#fff}.price small{color:var(--gr);font-size:12px;font-weight:700}
+.addBtn{margin-top:auto;background:var(--or);color:#fff;border:0;border-radius:11px;padding:11px;font-weight:800;font-size:14px}
+.addBtn:active{transform:scale(.98)}.addBtn:disabled{background:#3a3a42;color:#888}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(13,13,16,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+nav.bottom button{background:none;border:0;color:var(--mut);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 10px;border-radius:12px;position:relative}
+nav.bottom button .ic{font-size:21px;line-height:1}
+nav.bottom button.on{color:var(--or)}
+.badge{position:absolute;top:0;right:2px;background:var(--or);color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.view{display:none}.view.on{display:block}
+h2.sec{font-size:21px;margin:20px 0 6px}h3.sec{font-size:17px;margin:18px 0 8px}
+.mut{color:var(--mut);font-size:14px;line-height:1.55}
+.empty{text-align:center;color:var(--mut);padding:44px 16px;border:1px dashed var(--line);border-radius:var(--r);margin-top:16px;line-height:1.6}
+.catGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+@media(min-width:640px){.catGrid{grid-template-columns:repeat(3,1fr)}}
+.catCard{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:20px 14px;text-align:left;color:var(--txt)}
+.catCard .ic{font-size:30px}.catCard b{display:block;font-size:17px;margin-top:8px}.catCard span{color:var(--mut);font-size:13px}
+.lineItem{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:12px}
+.lineItem img{width:78px;height:78px;object-fit:cover;border-radius:12px;flex:none}
+.lineItem .grow{flex:1;min-width:0}
+.qtyRow{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qtyBtn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:17px;font-weight:800}
+.rmBtn{background:none;border:0;color:var(--rd);font-weight:700;font-size:13px;margin-left:auto}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:16px}
+.totRow{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.totRow.grand{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-size:19px;font-weight:900}
+.free{color:var(--gr);font-weight:800}
+.couponRow{display:flex;gap:8px}.couponRow input{flex:1;min-width:0}
+.field{margin-top:12px}.field label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-size:15px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--or)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;background:var(--or);color:#fff;border:0;border-radius:13px;padding:15px;font-weight:900;font-size:16px;margin-top:16px}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.gr{background:var(--gr)}.btn:disabled{opacity:.5}
+.btnSm{background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px}
+.btnSm.or{background:var(--or);border-color:var(--or);color:#fff}
+.btnSm.rd{color:#fca5a5}
+.backBtn{background:none;border:0;color:var(--or2);font-weight:800;font-size:15px;padding:16px 0 0}
+.galMain{width:100%;aspect-ratio:1/.85;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin-top:12px;background:#000}
+.thumbs{display:flex;gap:8px;margin-top:8px;overflow-x:auto}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:11px;border:2px solid transparent;cursor:pointer}
+.thumbs img.on{border-color:var(--or)}
+.optRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opt{border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:11px;padding:10px 14px;font-weight:700;font-size:14px}
+.opt.on{background:var(--or);border-color:var(--or);color:#fff}
+.specGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.spec{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:13px}
+.spec b{display:block;color:var(--mut);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.pixBox{text-align:center}
+#qrBox{display:grid;place-items:center;margin:14px auto;background:#fff;border-radius:16px;padding:14px;width:fit-content;min-width:220px;min-height:220px;color:#111}
+.pixCode{word-break:break-all;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px;text-align:left;line-height:1.5}
+.statusTag{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;background:rgba(251,191,36,.15);color:#fbbf24}
+.statusTag.pago,.statusTag.entregue{background:rgba(34,197,94,.15);color:#4ade80}
+.statusTag.enviado{background:rgba(34,211,238,.15);color:#67e8f9}
+.statusTag.cancelado{background:rgba(239,68,68,.15);color:#fca5a5}
+.orderCard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-top:12px}
+.adminTabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:none}.adminTabs::-webkit-scrollbar{display:none}
+.statGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:640px){.statGrid{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px}
+.stat b{font-size:22px;display:block}.stat span{color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.5px}
+.adminItem{display:flex;gap:11px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px}
+.adminItem img{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:none}
+pre.tree{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:15px;overflow-x:auto;font-size:13px;line-height:1.7}
+.warnBox{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.5);color:#fde68a;border-radius:13px;padding:13px;font-size:14px;line-height:1.55;margin-top:14px}
+.okBox{background:rgba(34,197,94,.10);border:1px solid rgba(34,197,94,.5);color:#bbf7d0;border-radius:13px;padding:13px;font-size:14px;line-height:1.55;margin-top:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:96px;z-index:90;background:#1f1f26;color:#fff;border:1px solid var(--or);border-radius:13px;padding:12px 18px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#klFab{position:fixed;right:16px;bottom:92px;z-index:60;width:60px;height:60px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--or),#b32e00);color:#fff;font-weight:900;font-size:16px;box-shadow:0 8px 26px rgba(255,77,0,.5)}
+#klFab small{display:block;font-size:8px;font-weight:700;letter-spacing:1px}
+#chatPanel{position:fixed;right:12px;left:12px;bottom:162px;z-index:70;max-width:430px;margin-left:auto;background:#141419;border:1px solid rgba(255,77,0,.55);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+#chatPanel.on{display:flex}
+.chatHead{display:flex;align-items:center;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line);background:rgba(255,77,0,.10)}
+.chatHead b{flex:1}.chatHead button{background:none;border:0;color:var(--txt);font-size:17px}
+#chatMsgs{padding:13px;overflow-y:auto;max-height:46dvh;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;padding:10px 13px;border-radius:15px;font-size:14px;line-height:1.5}
+.msg.bot{background:var(--card2);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:var(--or);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chatProd{display:flex;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:9px;align-items:center}
+.chatProd img{width:52px;height:52px;object-fit:cover;border-radius:9px}
+.chatInput{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+.chatInput input{flex:1;min-width:0;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-size:15px;outline:none}
+.chatInput button{border:0;border-radius:12px;padding:0 15px;font-weight:800;background:var(--or);color:#fff}
+.chatInput button.mic{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+footer.foot{text-align:center;color:var(--mut);font-size:12px;padding:28px 10px 6px;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="toprow">
+      <div class="logo"><div class="logoMark">K.L</div><div><b>KORVIL <span>LOJA</span></b><small>K.L • SÓ VENDE</small></div></div>
+      <button class="iconBtn" id="adminBtn" title="Área do dono" aria-label="Área do dono">🔒</button>
+    </div>
+    <div class="searchRow">
+      <input id="searchInput" type="search" placeholder="Buscar produto… ex.: tênis, camiseta, tech" autocomplete="off">
+      <button class="micBtn" id="voiceSearchBtn" title="Buscar por voz" aria-label="Buscar por voz">🎤</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view on" id="view-home">
+      <div class="hero">
+        <h1>A loja do <span>KORVIL</span>, direto no seu bolso.</h1>
+        <p>Moda, tênis, tech, casa, beleza e esportes — com Pix de verdade, frete grátis acima de <b id="heroFree">R$ 299</b> e a K.L te ajudando a comprar.</p>
+        <span class="couponTag">🎁 Cupom de boas-vindas: <b id="heroCoupon">KORVIL10</b> = 10% OFF</span>
+      </div>
+      <div class="chips" id="catChips" data-dynamic></div>
+      <div class="toolsRow">
+        <select id="sortSel" aria-label="Ordenar">
+          <option value="relevancia">Mais relevantes</option>
+          <option value="menor">Menor preço</option>
+          <option value="maior">Maior preço</option>
+          <option value="vendidos">Mais vendidos</option>
+          <option value="desconto">Maior desconto</option>
+        </select>
+        <label class="toggle"><input type="checkbox" id="onlyOffers"> 🔥 Só ofertas</label>
+        <span class="countTxt" id="countTxt"></span>
+      </div>
+      <div class="grid" id="productGrid" data-dynamic></div>
+      <div class="empty" id="homeEmpty" style="display:none">Nenhum produto encontrado 😕<br>Tente outra busca ou categoria.</div>
+    </section>
+
+    <section class="view" id="view-categorias">
+      <h2 class="sec">Categorias</h2>
+      <p class="mut">Toque numa categoria para ver os produtos.</p>
+      <div class="catGrid" id="catGrid" data-dynamic></div>
+    </section>
+
+    <section class="view" id="view-favoritos">
+      <h2 class="sec">❤️ Favoritos</h2>
+      <div class="grid" id="favGrid" data-dynamic></div>
+      <div class="empty" id="favEmpty" style="display:none">Você ainda não favoritou nada.<br>Toque no ❤️ de um produto para guardar aqui.</div>
+    </section>
+
+    <section class="view" id="view-carrinho">
+      <h2 class="sec">🛒 Carrinho</h2>
+      <div id="cartList" data-dynamic></div>
+      <div class="empty" id="cartEmpty" style="display:none">Carrinho vazio.<br><button class="btnSm or" data-action="go" data-view="home" style="margin-top:10px">Ver produtos</button></div>
+      <div class="panel" id="cartPanel" style="display:none">
+        <div class="couponRow">
+          <input id="couponInput" placeholder="Cupom (ex.: KORVIL10)" style="background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-size:15px;outline:none;text-transform:uppercase">
+          <button class="btnSm or" id="couponBtn">Aplicar</button>
+        </div>
+        <p class="mut" id="couponMsg" style="margin:8px 0 0"></p>
+        <div id="cartTotals" data-dynamic style="margin-top:10px"></div>
+        <button class="btn" data-action="go" data-view="checkout">Finalizar compra →</button>
+        <button class="btn sec" data-action="go" data-view="home">Continuar comprando</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-checkout">
+      <button class="backBtn" data-action="go" data-view="carrinho">← Voltar ao carrinho</button>
+      <h2 class="sec">Finalizar compra</h2>
+      <div class="panel" style="margin-top:8px">
+        <div id="checkoutTotals" data-dynamic></div>
+      </div>
+      <form id="checkoutForm" autocomplete="on">
+        <div class="field"><label>Nome completo *</label><input id="co-nome" required autocomplete="name" placeholder="Seu nome"></div>
+        <div class="field"><label>WhatsApp (com DDD) *</label><input id="co-whats" required inputmode="tel" autocomplete="tel" placeholder="(13) 99999-9999"></div>
+        <div class="f2">
+          <div class="field"><label>CEP *</label><input id="co-cep" required inputmode="numeric" autocomplete="postal-code" placeholder="11250-000"></div>
+          <div class="field"><label>UF *</label><input id="co-uf" required maxlength="2" placeholder="SP" style="text-transform:uppercase"></div>
+        </div>
+        <div class="field"><label>Endereço (rua/avenida) *</label><input id="co-endereco" required autocomplete="street-address" placeholder="Rua Exemplo"></div>
+        <div class="f2">
+          <div class="field"><label>Número *</label><input id="co-numero" required placeholder="123"></div>
+          <div class="field"><label>Bairro *</label><input id="co-bairro" required placeholder="Centro"></div>
+        </div>
+        <div class="field"><label>Cidade *</label><input id="co-cidade" required placeholder="Bertioga"></div>
+        <button class="btn" type="submit" id="genPixBtn">Gerar Pix para pagar</button>
+      </form>
+      <div class="panel pixBox" id="pixPanel" style="display:none">
+        <h3 class="sec" style="margin-top:0">Pague com Pix</h3>
+        <p class="mut">Escaneie o QR code no app do seu banco ou use o copia e cola.<br>Valor: <b id="pixValor" style="color:#fff"></b> • Pedido <b id="pixTxid" style="color:#fff"></b></p>
+        <div id="qrBox">Gerando QR…</div>
+        <div class="pixCode" id="pixCodeTxt"></div>
+        <button class="btn sec" id="copyPixBtn">📋 Copiar código Pix</button>
+        <div class="warnBox" style="text-align:left">⚠️ Depois de pagar, toque em <b>“Já paguei”</b>. A confirmação do pagamento é <b>manual</b>, feita pelo dono da loja conferindo o Pix recebido — não é automática. Seu pedido fica como “Aguardando confirmação” até lá.</div>
+        <button class="btn gr" id="paidBtn">✅ Já paguei</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-pedidos">
+      <h2 class="sec">📦 Meus pedidos</h2>
+      <div id="ordersList" data-dynamic></div>
+      <div class="empty" id="ordersEmpty" style="display:none">Nenhum pedido ainda.<br>Quando você comprar, ele aparece aqui com o status.</div>
+    </section>
+
+    <section class="view" id="view-produto">
+      <button class="backBtn" data-action="go" data-view="home">← Voltar</button>
+      <div id="productDetail" data-dynamic></div>
+      <h3 class="sec">Você também pode gostar</h3>
+      <div class="grid" id="relatedGrid" data-dynamic></div>
+    </section>
+
+    <section class="view" id="view-admin">
+      <button class="backBtn" data-action="go" data-view="home">← Voltar à loja</button>
+      <h2 class="sec">🔐 Admin K.L — área do dono</h2>
+      <div id="adminGate" data-dynamic></div>
+      <div id="adminArea" style="display:none">
+        <div class="adminTabs" id="adminTabs">
+          <button class="chip on" data-atab="dashboard">📊 Dashboard</button>
+          <button class="chip" data-atab="produtos">🛍️ Produtos</button>
+          <button class="chip" data-atab="pedidos">📦 Pedidos</button>
+          <button class="chip" data-atab="config">⚙️ Configurações</button>
+          <button class="chip" data-atab="github">🐙 GitHub</button>
+          <button class="chip" data-atab="estrutura">🗂️ Estrutura</button>
+        </div>
+        <div id="adminContent" data-dynamic></div>
+        <div class="panel">
+          <h3 class="sec" style="margin-top:0">Arquivo completo (só admin)</h3>
+          <p class="mut">Baixar/copiar gera uma cópia limpa: <b>sem token do GitHub, sem PIN/hash e sem dados pessoais de pedidos</b>. Os produtos e configurações atuais vão dentro da cópia.</p>
+          <button class="btn" id="downloadBtn">⬇️ Baixar arquivo completo</button>
+          <button class="btn sec" id="copyCodeBtn">📋 Copiar código completo</button>
+          <button class="btn sec" id="lockAdminBtn">🔒 Trancar admin</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">K.L — KORVIL Loja • Bertioga/SP<br>Pagamento via Pix • Confirmação manual pelo dono</footer>
+</div>
+
+<button id="klFab" aria-label="Falar com a K.L">K.L<small>VENDER</small></button>
+<div id="chatPanel" role="dialog" aria-label="Assistente K.L">
+  <div class="chatHead"><div class="logoMark" style="width:36px;height:36px;font-size:15px;border-radius:11px">K.L</div><b>K.L — sua vendedora</b>
+    <button id="chatVoiceToggle" title="Voz da K.L ligada/desligada">🔊</button>
+    <button id="chatClose" title="Fechar">✕</button></div>
+  <div id="chatMsgs" data-dynamic></div>
+  <div class="chatInput">
+    <button class="mic" id="chatMic" title="Falar">🎤</button>
+    <input id="chatText" placeholder="Ex.: tênis até 200, ofertas, carrinho…">
+    <button id="chatSend">Enviar</button>
+  </div>
+</div>
+
+<nav class="bottom" id="bottomNav">
+  <button data-nav="home" class="on"><span class="ic">🏠</span>Início</button>
+  <button data-nav="categorias"><span class="ic">🗂️</span>Categorias</button>
+  <button data-nav="favoritos"><span class="ic">❤️</span>Favoritos</button>
+  <button data-nav="carrinho"><span class="ic">🛒</span>Carrinho<span class="badge" id="cartBadge" style="display:none">0</span></button>
+  <button data-nav="pedidos"><span class="ic">📦</span>Pedidos</button>
+</nav>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script id="kl-main">
+'use strict';
+/* ================= K.L — KORVIL Loja (arquivo único, sem build) =================
+   Preserva a base do Index-V2-Korvilloja-Admin-Github.html do dono:
+   6 categorias, 40 produtos, preto #0A0A0A + laranja #FF4D00, carrinho,
+   Pix BR Code real, admin, estrutura, painel GitHub, pedidos, entregador Pix.
+   Segurança: nenhum token/senha embutido. Token GitHub só na memória da aba.
+   PIN do admin: só o hash SHA-256 fica salvo neste aparelho. */
+var CATEGORIAS=['Moda','Tênis','Tech','Casa','Beleza','Esportes'];
+var CAT_ICON={'Moda':'👕','Tênis':'👟','Tech':'📱','Casa':'🏠','Beleza':'💄','Esportes':'🏋️'};
+var SUBCAT={'Moda':'Camiseta','Tênis':'Running','Tech':'Smartphone','Casa':'Geral','Beleza':'Geral','Esportes':'Geral'};
+var TAMANHOS={'Moda':['P','M','G','GG'],'Tênis':['38','39','40','41','42'],'Tech':['128GB','256GB','512GB'],'Casa':['Único'],'Beleza':['Único'],'Esportes':['Único']};
+var SUFIXOS=['Ultra Prime','K.L Edition','Pro Max','Black Orange','Street'];
+var IMGS=['photo-1521572163474-6864f9cf17ab','photo-1542291026-7eec264c27ff','photo-1511707171634-5f897ff02aa9','photo-1523275335684-37898b6baf30']
+  .map(function(p){return 'https://images.unsplash.com/'+p+'?w=800&q=80&auto=format&fit=crop';});
+var CONFIG_PADRAO={pixKey:'korvilloja@gmail.com',pixName:'KORVIL LOJA',pixCity:'Bertioga',frete:19.90,freteGratisAcima:299,couponCode:'KORVIL10',couponPct:10,ghOwner:'korvil-app',ghRepo:'kloja',ghBranch:'main'};
+
+function seedProducts(){
+  var out=[];
+  for(var n=1;n<=40;n++){
+    var cat=CATEGORIAS[(n-1)%CATEGORIAS.length];
+    var preco=Math.round(59+n*23.5);
+    out.push({
+      id:'p'+n, nome:cat+' '+SUFIXOS[(n-1)%SUFIXOS.length]+' '+n,
+      categoria:cat, subcategoria:SUBCAT[cat],
+      preco:preco, precoOriginal:Math.round(preco*1.4),
+      estoque:20+n, vendidos:((n*37)%180)+5, avaliacao:(4+((n*13)%10)/10).toFixed(1),
+      descricao:'Produto oficial KORVIL LOJA (K.L), na identidade preto #0A0A0A e laranja #FF4D00. Qualidade KORVIL, conferido antes do envio e com garantia de 12 meses.',
+      marca:'KORVIL', garantia:'12 meses', peso:'0,5 kg', dimensoes:'30 × 20 × 10 cm',
+      tamanhos:TAMANHOS[cat].slice(), cores:['Preto KORVIL','Laranja K.L','Branco'],
+      modelos:[{nome:'Padrão',extra:0},{nome:'Pro',extra:120}],
+      imagens:[IMGS[(n-1)%4],IMGS[n%4]],
+      anexos:[{tipo:'imagem',url:IMGS[(n+1)%4],nome:'Foto extra'}],
+      ativo:true
+    });
+  }
+  return out;
+}
+/* ---------- utilidades puras (testáveis) ---------- */
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(v){return 'R$ '+Number(v||0).toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+function descontoPct(p){return p.precoOriginal>p.preco?Math.round((1-p.preco/p.precoOriginal)*100):0;}
+function crc16(str){var crc=0xFFFF;for(var i=0;i<str.length;i++){crc^=str.charCodeAt(i)<<8;for(var j=0;j<8;j++){crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF;}}return crc.toString(16).toUpperCase().padStart(4,'0');}
+function emv(id,val){val=String(val);return id+String(val.length).padStart(2,'0')+val;}
+function pixPayload(opts){
+  var nome=norm(opts.nome).toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim().slice(0,25)||'LOJA';
+  var cidade=norm(opts.cidade).toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim().slice(0,15)||'BRASIL';
+  var txid=String(opts.txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)||'***';
+  var gui=emv('00','br.gov.bcb.pix')+emv('01',String(opts.chave).trim());
+  var p=emv('00','01')+emv('26',gui)+emv('52','0000')+emv('53','986')
+    +(opts.valor>0?emv('54',Number(opts.valor).toFixed(2)):'')
+    +emv('58','BR')+emv('59',nome)+emv('60',cidade)+emv('62',emv('05',txid))+'6304';
+  return p+crc16(p);
+}
+function cartTotals(items,products,config,couponApplied){
+  var subtotal=0,qtd=0;
+  items.forEach(function(it){
+    var p=products.find(function(x){return x.id===it.id;});if(!p)return;
+    var m=(p.modelos||[]).find(function(x){return x.nome===it.modelo;});
+    subtotal+=(p.preco+(m?Number(m.extra)||0:0))*it.qtd;qtd+=it.qtd;
+  });
+  var desconto=couponApplied?Math.round(subtotal*(config.couponPct/100)*100)/100:0;
+  var base=subtotal-desconto;
+  var frete=qtd===0?0:(base>=config.freteGratisAcima?0:config.frete);
+  return{subtotal:subtotal,desconto:desconto,frete:frete,total:Math.round((base+frete)*100)/100,qtd:qtd};
+}
+function searchProducts(products,query,cat,onlyOffers,sort){
+  var q=norm(query).trim();
+  var list=products.filter(function(p){
+    if(!p.ativo)return false;
+    if(cat&&cat!=='Todas'&&p.categoria!==cat)return false;
+    if(onlyOffers&&!(p.precoOriginal>p.preco))return false;
+    if(q){var hay=norm(p.nome+' '+p.categoria+' '+p.subcategoria+' '+p.marca);if(!q.split(/\s+/).every(function(w){return hay.indexOf(w)>-1;}))return false;}
+    return true;
+  });
+  if(sort==='menor')list.sort(function(a,b){return a.preco-b.preco;});
+  else if(sort==='maior')list.sort(function(a,b){return b.preco-a.preco;});
+  else if(sort==='vendidos')list.sort(function(a,b){return b.vendidos-a.vendidos;});
+  else if(sort==='desconto')list.sort(function(a,b){return descontoPct(b)-descontoPct(a);});
+  else list.sort(function(a,b){return (b.vendidos*1+b.avaliacao*10)-(a.vendidos*1+a.avaliacao*10);});
+  return list;
+}
+/* SHA-256 puro (para o PIN funcionar também em file://, sem crypto.subtle) */
+function sha256(ascii){
+  function rr(v,a){return(v>>>a)|(v<<(32-a));}
+  var maxWord=Math.pow(2,32),result='',words=[],bitLen=ascii.length*8;
+  var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],primeCounter=k.length,isComposite={};
+  for(var candidate=2;primeCounter<64;candidate++){
+    if(!isComposite[candidate]){
+      for(var i=0;i<313;i+=candidate)isComposite[i]=candidate;
+      hash[primeCounter]=(Math.pow(candidate,.5)*maxWord)|0;
+      k[primeCounter++]=(Math.pow(candidate,1/3)*maxWord)|0;
+    }
+  }
+  ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+  for(var i2=0;i2<ascii.length;i2++){
+    var j=ascii.charCodeAt(i2);if(j>>8)return sha256(unescape(encodeURIComponent(arguments[0])));
+    words[i2>>2]|=j<<((3-i2)%4)*8;
+  }
+  words[words.length]=(bitLen/maxWord)|0;words[words.length]=bitLen;
+  for(var j2=0;j2<words.length;){
+    var w=words.slice(j2,j2+=16),oldHash=hash;hash=hash.slice(0,8);
+    for(var i3=0;i3<64;i3++){
+      var w15=w[i3-15],w2=w[i3-2],a=hash[0],e=hash[4];
+      var temp1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i3]
+        +(w[i3]=(i3<16)?w[i3]:(w[i3-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i3-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var temp2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(temp1+temp2)|0].concat(hash);hash[4]=(hash[4]+temp1)|0;
+    }
+    for(var i4=0;i4<8;i4++)hash[i4]=(hash[i4]+oldHash[i4])|0;
+  }
+  for(var i5=0;i5<8;i5++){
+    for(var j3=3;j3+1;j3--){
+      var b=(hash[i5]>>(j3*8))&255;result+=((b<16)?'0':'')+b.toString(16);
+    }
+  }
+  return result;
+}
+/* ---------- estado + auto-save ---------- */
+var LS_KEY='KL_STATE_V1',LS_HASH='KL_ADMIN_HASH';
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true;}catch(e){return false;}}
+function defaultState(){
+  var seed=(typeof window!=='undefined'&&window.__KL_SEED__)?window.__KL_SEED__:null;
+  return{
+    products:(seed&&seed.products&&seed.products.length)?seed.products:seedProducts(),
+    config:Object.assign({},CONFIG_PADRAO,(seed&&seed.config)||{}),
+    cart:[],favorites:[],orders:[],couponApplied:false,orderSeq:0
+  };
+}
+var state=defaultState();
+(function loadState(){
+  try{var raw=lsGet(LS_KEY);if(raw){var s=JSON.parse(raw);if(s&&s.products)state=Object.assign(defaultState(),s);}}catch(e){}
+})();
+var saveWarned=false;
+function save(){
+  if(!lsSet(LS_KEY,JSON.stringify(state))&&!saveWarned){saveWarned=true;toast('⚠️ Memória do aparelho cheia: foto muito grande pode não salvar.');}
+}
+function prod(id){return state.products.find(function(p){return p.id===id;});}
+var ui={view:'home',query:'',cat:'Todas',sort:'relevancia',onlyOffers:false,detailId:null,
+  sel:{tamanho:'',cor:'',modelo:'Padrão',qtd:1,img:0},adminTab:'dashboard',editId:null,tempAnexos:[],chatVoice:true};
+var adminUnlocked=false;      /* só na memória da aba */
+var ghToken='';               /* SÓ na memória da aba: nunca localStorage/download */
+var pendingPix=null;          /* {code,txid,total,cliente,items} aguardando "Já paguei" */
+/* ---------- render: loja ---------- */
+function $(id){return document.getElementById(id);}
+var toastTimer=null;
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},2600);}
+function cardHTML(p){
+  var off=descontoPct(p),fav=state.favorites.indexOf(p.id)>-1;
+  return '<article class="card"><div class="cardImg" data-action="open" data-id="'+p.id+'">'
+    +'<img loading="lazy" src="'+esc(p.imagens[0]||'')+'" alt="'+esc(p.nome)+'">'
+    +(off?'<span class="offBadge">-'+off+'%</span>':'')
+    +'<button class="favBtn'+(fav?' on':'')+'" data-action="fav" data-id="'+p.id+'" aria-label="Favoritar">'+(fav?'❤️':'🤍')+'</button></div>'
+    +'<div class="cardBody"><span class="cardCat">'+esc(p.categoria)+' • '+esc(p.subcategoria)+'</span>'
+    +'<div class="cardName" data-action="open" data-id="'+p.id+'">'+esc(p.nome)+'</div>'
+    +'<div class="cardMeta">⭐ '+esc(p.avaliacao)+' • '+p.vendidos+' vendidos</div>'
+    +(p.estoque<=0?'<div class="lowStock">Esgotado</div>':(p.estoque<=25?'<div class="lowStock">⚠️ Só restam '+p.estoque+'!</div>':''))
+    +(off?'<div class="oldPrice">'+money(p.precoOriginal)+'</div>':'')
+    +'<div class="price">'+money(p.preco)+' <small>no Pix</small></div>'
+    +'<button class="addBtn" data-action="add" data-id="'+p.id+'" '+(p.estoque<=0?'disabled':'')+'>'+(p.estoque<=0?'Esgotado':'🛒 Adicionar')+'</button>'
+    +'</div></article>';
+}
+function renderChips(){
+  var cats=['Todas'].concat(CATEGORIAS);
+  $('catChips').innerHTML=cats.map(function(c){
+    return '<button class="chip'+(ui.cat===c?' on':'')+'" data-action="cat" data-cat="'+esc(c)+'">'+(CAT_ICON[c]?CAT_ICON[c]+' ':'')+esc(c)+'</button>';
+  }).join('');
+}
+function renderHome(){
+  renderChips();
+  var list=searchProducts(state.products,ui.query,ui.cat,ui.onlyOffers,ui.sort);
+  $('productGrid').innerHTML=list.map(cardHTML).join('');
+  $('homeEmpty').style.display=list.length?'none':'block';
+  $('countTxt').textContent=list.length+' produto'+(list.length===1?'':'s');
+  $('heroFree').textContent=money(state.config.freteGratisAcima).replace(',00','');
+  $('heroCoupon').textContent=state.config.couponCode;
+}
+function renderCats(){
+  $('catGrid').innerHTML=CATEGORIAS.map(function(c){
+    var n=state.products.filter(function(p){return p.ativo&&p.categoria===c;}).length;
+    return '<button class="catCard" data-action="catGo" data-cat="'+esc(c)+'"><span class="ic">'+CAT_ICON[c]+'</span><b>'+esc(c)+'</b><span>'+n+' produtos</span></button>';
+  }).join('');
+}
+function renderFavs(){
+  var list=state.favorites.map(prod).filter(function(p){return p&&p.ativo;});
+  $('favGrid').innerHTML=list.map(cardHTML).join('');
+  $('favEmpty').style.display=list.length?'none':'block';
+}
+function updateBadge(){
+  var q=state.cart.reduce(function(s,i){return s+i.qtd;},0);
+  var b=$('cartBadge');b.textContent=q;b.style.display=q?'grid':'none';
+}
+function showView(v){
+  ui.view=v;
+  document.querySelectorAll('.view').forEach(function(el){el.classList.toggle('on',el.id==='view-'+v);});
+  document.querySelectorAll('#bottomNav button').forEach(function(b){b.classList.toggle('on',b.dataset.nav===v);});
+  if(v==='home')renderHome();
+  if(v==='categorias')renderCats();
+  if(v==='favoritos')renderFavs();
+  if(v==='carrinho')renderCart();
+  if(v==='pedidos')renderOrders();
+  if(v==='checkout')renderCheckoutTotals();
+  if(v==='admin')renderAdmin();
+  window.scrollTo({top:0});
+}
+/* ---------- detalhe do produto ---------- */
+function openProduct(id){
+  var p=prod(id);if(!p)return;
+  ui.detailId=id;
+  ui.sel={tamanho:(p.tamanhos||['Único'])[0],cor:(p.cores||['Preto KORVIL'])[0],modelo:(p.modelos&&p.modelos[0]?p.modelos[0].nome:'Padrão'),qtd:1,img:0};
+  renderDetail();showView('produto');
+}
+function detailPrice(p){
+  var m=(p.modelos||[]).find(function(x){return x.nome===ui.sel.modelo;});
+  return p.preco+(m?Number(m.extra)||0:0);
+}
+function renderDetail(){
+  var p=prod(ui.detailId);if(!p)return;
+  var off=descontoPct(p),fav=state.favorites.indexOf(p.id)>-1;
+  var imgs=(p.imagens||[]).concat((p.anexos||[]).filter(function(a){return a.tipo==='imagem';}).map(function(a){return a.url;}));
+  if(!imgs.length)imgs=[''];
+  var main=imgs[Math.min(ui.sel.img,imgs.length-1)];
+  var anexosHtml=(p.anexos||[]).filter(function(a){return a.tipo!=='imagem';}).map(function(a){
+    if(a.tipo==='video')return '<div class="field"><label>🎬 '+esc(a.nome||'Vídeo')+'</label><video src="'+esc(a.url)+'" controls playsinline style="width:100%;border-radius:14px"></video></div>';
+    if(a.tipo==='360')return '<div class="panel" style="text-align:center">🔄 <b>Visão 360°</b><br><a href="'+esc(a.url)+'" target="_blank" rel="noopener">Abrir visualização 360°</a></div>';
+    return '<div class="panel">📄 <a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.nome||'Documento')+'</a></div>';
+  }).join('');
+  $('productDetail').innerHTML=
+    '<img class="galMain" src="'+esc(main)+'" alt="'+esc(p.nome)+'">'
+    +'<div class="thumbs">'+imgs.map(function(src,i){return '<img src="'+esc(src)+'" class="'+(i===ui.sel.img?'on':'')+'" data-action="thumb" data-i="'+i+'" alt="">';}).join('')+'</div>'
+    +'<div style="display:flex;align-items:flex-start;gap:10px;margin-top:14px"><div style="flex:1">'
+    +'<span class="cardCat">'+esc(p.categoria)+' • '+esc(p.subcategoria)+' • '+esc(p.marca)+'</span>'
+    +'<h2 class="sec" style="margin:4px 0">'+esc(p.nome)+'</h2>'
+    +'<div class="cardMeta">⭐ '+esc(p.avaliacao)+' • '+p.vendidos+' vendidos • '+(p.estoque>0?p.estoque+' em estoque':'esgotado')+'</div></div>'
+    +'<button class="favBtn'+(fav?' on':'')+'" style="position:static" data-action="fav" data-id="'+p.id+'">'+(fav?'❤️':'🤍')+'</button></div>'
+    +(off?'<div class="oldPrice" style="margin-top:10px">'+money(p.precoOriginal)+' <span class="offBadge" style="position:static">-'+off+'%</span></div>':'')
+    +'<div class="price" style="font-size:28px">'+money(detailPrice(p))+' <small>no Pix</small></div>'
+    +'<h3 class="sec">Tamanho</h3><div class="optRow">'+(p.tamanhos||[]).map(function(t){return '<button class="opt'+(ui.sel.tamanho===t?' on':'')+'" data-action="optTam" data-v="'+esc(t)+'">'+esc(t)+'</button>';}).join('')+'</div>'
+    +'<h3 class="sec">Cor</h3><div class="optRow">'+(p.cores||[]).map(function(c){return '<button class="opt'+(ui.sel.cor===c?' on':'')+'" data-action="optCor" data-v="'+esc(c)+'">'+esc(c)+'</button>';}).join('')+'</div>'
+    +'<h3 class="sec">Modelo</h3><div class="optRow">'+(p.modelos||[]).map(function(m){return '<button class="opt'+(ui.sel.modelo===m.nome?' on':'')+'" data-action="optMod" data-v="'+esc(m.nome)+'">'+esc(m.nome)+(Number(m.extra)>0?' +'+money(m.extra):'')+'</button>';}).join('')+'</div>'
+    +'<h3 class="sec">Quantidade</h3><div class="qtyRow"><button class="qtyBtn" data-action="qtdMenos">−</button><b>'+ui.sel.qtd+'</b><button class="qtyBtn" data-action="qtdMais">+</button></div>'
+    +'<button class="btn" data-action="addDetail" '+(p.estoque<=0?'disabled':'')+'>🛒 Adicionar ao carrinho</button>'
+    +'<button class="btn sec" data-action="buyNow" '+(p.estoque<=0?'disabled':'')+'>⚡ Comprar agora</button>'
+    +'<h3 class="sec">Descrição</h3><p class="mut">'+esc(p.descricao)+'</p>'
+    +'<div class="specGrid">'
+    +'<div class="spec"><b>Garantia</b>'+esc(p.garantia)+'</div>'
+    +'<div class="spec"><b>Peso</b>'+esc(p.peso)+'</div>'
+    +'<div class="spec"><b>Dimensões</b>'+esc(p.dimensoes)+'</div>'
+    +'<div class="spec"><b>Marca</b>'+esc(p.marca)+'</div></div>'
+    +anexosHtml;
+  var rel=state.products.filter(function(x){return x.ativo&&x.id!==p.id&&x.categoria===p.categoria;}).slice(0,4);
+  if(rel.length<4)rel=rel.concat(state.products.filter(function(x){return x.ativo&&x.id!==p.id&&x.categoria!==p.categoria;}).slice(0,4-rel.length));
+  $('relatedGrid').innerHTML=rel.map(cardHTML).join('');
+}
+/* ---------- carrinho ---------- */
+function addToCart(id,tamanho,cor,modelo,qtd){
+  var p=prod(id);if(!p||p.estoque<=0)return;
+  tamanho=tamanho||(p.tamanhos||['Único'])[0];cor=cor||(p.cores||['Preto KORVIL'])[0];
+  modelo=modelo||(p.modelos&&p.modelos[0]?p.modelos[0].nome:'Padrão');qtd=qtd||1;
+  var found=state.cart.find(function(i){return i.id===id&&i.tamanho===tamanho&&i.cor===cor&&i.modelo===modelo;});
+  if(found)found.qtd=Math.min(found.qtd+qtd,p.estoque);else state.cart.push({id:id,tamanho:tamanho,cor:cor,modelo:modelo,qtd:qtd});
+  save();updateBadge();toast('🛒 '+p.nome+' no carrinho!');
+}
+function totalsHTML(t){
+  var falta=state.config.freteGratisAcima-(t.subtotal-t.desconto);
+  return '<div class="totRow"><span>Subtotal</span><span>'+money(t.subtotal)+'</span></div>'
+    +(t.desconto?'<div class="totRow"><span>Cupom '+esc(state.config.couponCode)+' ('+state.config.couponPct+'%)</span><span class="free">−'+money(t.desconto)+'</span></div>':'')
+    +'<div class="totRow"><span>Frete</span><span>'+(t.frete===0?'<span class="free">GRÁTIS</span>':money(t.frete))+'</span></div>'
+    +(t.frete>0&&falta>0?'<p class="mut" style="margin:2px 0">Faltam <b style="color:#fff">'+money(falta)+'</b> para frete grátis 🚚</p>':'')
+    +'<div class="totRow grand"><span>Total no Pix</span><span>'+money(t.total)+'</span></div>';
+}
+function renderCart(){
+  state.cart=state.cart.filter(function(i){return !!prod(i.id);});
+  var has=state.cart.length>0;
+  $('cartEmpty').style.display=has?'none':'block';
+  $('cartPanel').style.display=has?'block':'none';
+  $('cartList').innerHTML=state.cart.map(function(it,idx){
+    var p=prod(it.id);var m=(p.modelos||[]).find(function(x){return x.nome===it.modelo;});
+    var unit=p.preco+(m?Number(m.extra)||0:0);
+    return '<div class="lineItem"><img src="'+esc(p.imagens[0]||'')+'" alt=""><div class="grow">'
+      +'<b>'+esc(p.nome)+'</b><div class="cardMeta">'+esc(it.tamanho)+' • '+esc(it.cor)+' • '+esc(it.modelo)+'</div>'
+      +'<div class="price" style="font-size:17px">'+money(unit*it.qtd)+'</div>'
+      +'<div class="qtyRow"><button class="qtyBtn" data-action="cartMenos" data-i="'+idx+'">−</button><b>'+it.qtd+'</b>'
+      +'<button class="qtyBtn" data-action="cartMais" data-i="'+idx+'">+</button>'
+      +'<button class="rmBtn" data-action="cartRm" data-i="'+idx+'">Remover</button></div></div></div>';
+  }).join('');
+  var t=cartTotals(state.cart,state.products,state.config,state.couponApplied);
+  $('cartTotals').innerHTML=totalsHTML(t);
+  $('couponMsg').textContent=state.couponApplied?'✅ Cupom '+state.config.couponCode+' aplicado ('+state.config.couponPct+'% OFF)':'';
+  updateBadge();
+}
+function renderCheckoutTotals(){
+  var t=cartTotals(state.cart,state.products,state.config,state.couponApplied);
+  $('checkoutTotals').innerHTML='<b>Resumo ('+t.qtd+' '+(t.qtd===1?'item':'itens')+')</b>'+totalsHTML(t);
+}
+/* ---------- checkout / Pix / pedidos ---------- */
+function newTxid(){return 'KL'+Date.now().toString(36).toUpperCase()+Math.floor(Math.random()*1296).toString(36).toUpperCase().padStart(2,'0');}
+function drawQR(el,text){
+  el.innerHTML='';
+  if(typeof QRCode!=='undefined'){try{new QRCode(el,{text:text,width:220,height:220,correctLevel:QRCode.CorrectLevel.M});return;}catch(e){}}
+  el.innerHTML='<div style="padding:18px;text-align:center;font-size:14px">📷 QR indisponível offline.<br>Use o <b>copia e cola</b> abaixo 👇</div>';
+}
+function copyText(txt,okMsg){
+  function done(){toast(okMsg||'📋 Copiado!');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('Copie manualmente o texto.');}ta.remove();}
+}
+function submitCheckout(ev){
+  ev.preventDefault();
+  if(!state.cart.length){toast('Carrinho vazio.');showView('carrinho');return;}
+  var cliente={nome:$('co-nome').value.trim(),whats:$('co-whats').value.trim(),cep:$('co-cep').value.trim(),
+    endereco:$('co-endereco').value.trim(),numero:$('co-numero').value.trim(),bairro:$('co-bairro').value.trim(),
+    cidade:$('co-cidade').value.trim(),uf:$('co-uf').value.trim().toUpperCase()};
+  var t=cartTotals(state.cart,state.products,state.config,state.couponApplied);
+  var txid=newTxid();
+  var code=pixPayload({chave:state.config.pixKey,nome:state.config.pixName,cidade:state.config.pixCity,valor:t.total,txid:txid});
+  pendingPix={code:code,txid:txid,total:t.total,totals:t,cliente:cliente,
+    items:JSON.parse(JSON.stringify(state.cart)),coupon:state.couponApplied?state.config.couponCode:''};
+  $('pixPanel').style.display='block';
+  $('pixValor').textContent=money(t.total);$('pixTxid').textContent=txid;
+  $('pixCodeTxt').textContent=code;
+  drawQR($('qrBox'),code);
+  $('pixPanel').scrollIntoView({behavior:'smooth'});
+}
+function confirmPaid(){
+  if(!pendingPix)return;
+  state.orderSeq=(state.orderSeq||0)+1;
+  var order={id:'KL-'+String(state.orderSeq).padStart(4,'0'),txid:pendingPix.txid,data:new Date().toISOString(),
+    cliente:pendingPix.cliente,items:pendingPix.items,subtotal:pendingPix.totals.subtotal,
+    desconto:pendingPix.totals.desconto,frete:pendingPix.totals.frete,total:pendingPix.total,
+    coupon:pendingPix.coupon,pixCode:pendingPix.code,status:'Aguardando confirmação'};
+  order.items.forEach(function(it){var p=prod(it.id);if(p){p.estoque=Math.max(0,p.estoque-it.qtd);p.vendidos+=it.qtd;}});
+  state.orders.unshift(order);
+  state.cart=[];state.couponApplied=false;pendingPix=null;
+  save();updateBadge();
+  $('pixPanel').style.display='none';$('checkoutForm').reset();
+  toast('✅ Pedido '+order.id+' criado! Aguardando confirmação do Pix.');
+  showView('pedidos');
+}
+function statusClass(s){return norm(s).indexOf('aguardando')>-1?'':norm(s).split(' ')[0];}
+function orderItemsHTML(o){
+  return o.items.map(function(it){var p=prod(it.id);
+    return '<div class="cardMeta">• '+esc(p?p.nome:it.id)+' ('+esc(it.tamanho)+', '+esc(it.cor)+', '+esc(it.modelo)+') × '+it.qtd+'</div>';}).join('');
+}
+function renderOrders(){
+  $('ordersEmpty').style.display=state.orders.length?'none':'block';
+  $('ordersList').innerHTML=state.orders.map(function(o){
+    var pendente=o.status==='Aguardando confirmação';
+    return '<div class="orderCard"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">'
+      +'<b>Pedido '+esc(o.id)+'</b><span class="statusTag '+statusClass(o.status)+'">'+esc(o.status)+'</span></div>'
+      +'<div class="cardMeta" style="margin:6px 0">'+new Date(o.data).toLocaleString('pt-BR')+' • '+esc(o.cliente.nome)+'</div>'
+      +orderItemsHTML(o)
+      +'<div class="totRow"><span>Entrega</span><span style="text-align:right">'+esc(o.cliente.endereco)+', '+esc(o.cliente.numero)+' — '+esc(o.cliente.bairro)+', '+esc(o.cliente.cidade)+'/'+esc(o.cliente.uf)+'</span></div>'
+      +'<div class="totRow grand"><span>Total</span><span>'+money(o.total)+'</span></div>'
+      +(pendente?'<div class="warnBox">⏳ Pagamento em conferência manual pelo dono. Precisa pagar de novo? Use o mesmo Pix:</div>'
+        +'<div class="pixCode" style="margin-top:10px">'+esc(o.pixCode)+'</div>'
+        +'<button class="btn sec" data-action="copyOrderPix" data-id="'+esc(o.id)+'">📋 Copiar Pix deste pedido</button>':'')
+      +'</div>';
+  }).join('');
+}
+/* ---------- admin (só dono, PIN com hash) ---------- */
+function renderAdmin(){
+  var gate=$('adminGate'),area=$('adminArea');
+  if(adminUnlocked){gate.innerHTML='';area.style.display='block';renderAdminTab();return;}
+  area.style.display='none';
+  var hasPin=!!lsGet(LS_HASH);
+  gate.innerHTML='<div class="panel" style="max-width:430px;margin:16px auto">'
+    +(hasPin
+      ?'<h3 class="sec" style="margin-top:0">Digite seu PIN</h3><p class="mut">Só o dono entra aqui: produtos, pedidos, configurações, GitHub e download do arquivo.</p>'
+       +'<div class="field"><label>PIN</label><input id="pinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div>'
+       +'<button class="btn" id="pinEnterBtn">Entrar</button>'
+       +'<p class="mut" style="margin-top:12px">Esqueceu o PIN? Ele fica só neste aparelho (hash). Apagar os dados do site no navegador redefine o PIN — e também apaga pedidos/carrinho salvos aqui.</p>'
+      :'<h3 class="sec" style="margin-top:0">Criar PIN do dono</h3><p class="mut">Primeiro uso: crie um PIN só seu. Ele <b>não</b> fica escrito no código nem no arquivo baixado — só o hash SHA-256 fica salvo neste aparelho. Não existe PIN padrão.</p>'
+       +'<div class="field"><label>Novo PIN (mín. 4 dígitos)</label><input id="pinNew" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div>'
+       +'<div class="field"><label>Repita o PIN</label><input id="pinNew2" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div>'
+       +'<button class="btn" id="pinCreateBtn">Criar PIN e entrar</button>')
+    +'</div>';
+  var enter=$('pinEnterBtn'),create=$('pinCreateBtn');
+  if(enter)enter.onclick=function(){
+    if(sha256($('pinInput').value)===lsGet(LS_HASH)){adminUnlocked=true;renderAdmin();toast('🔓 Bem-vindo, dono!');}
+    else toast('❌ PIN errado.');
+  };
+  if(create)create.onclick=function(){
+    var a=$('pinNew').value,b=$('pinNew2').value;
+    if(a.length<4){toast('PIN precisa de pelo menos 4 dígitos.');return;}
+    if(a!==b){toast('Os PINs não conferem.');return;}
+    lsSet(LS_HASH,sha256(a));adminUnlocked=true;renderAdmin();toast('✅ PIN criado. Guarde bem!');
+  };
+}
+function renderAdminTab(){
+  document.querySelectorAll('#adminTabs .chip').forEach(function(c){c.classList.toggle('on',c.dataset.atab===ui.adminTab);});
+  var el=$('adminContent'),tab=ui.adminTab;
+  if(tab==='dashboard'){
+    var pagos=state.orders.filter(function(o){return ['Pago','Enviado','Entregue'].indexOf(o.status)>-1;});
+    var vendas=pagos.reduce(function(s,o){return s+o.total;},0);
+    var aguardando=state.orders.filter(function(o){return o.status==='Aguardando confirmação';}).length;
+    var baixo=state.products.filter(function(p){return p.ativo&&p.estoque<=25;});
+    var top=state.products.slice().sort(function(a,b){return b.vendidos-a.vendidos;}).slice(0,5);
+    el.innerHTML='<div class="statGrid">'
+      +'<div class="stat"><b>'+state.products.filter(function(p){return p.ativo;}).length+'</b><span>PRODUTOS ATIVOS</span></div>'
+      +'<div class="stat"><b>'+state.orders.length+'</b><span>PEDIDOS</span></div>'
+      +'<div class="stat"><b>'+money(vendas)+'</b><span>VENDAS CONFIRMADAS</span></div>'
+      +'<div class="stat"><b>'+(pagos.length?money(vendas/pagos.length):'R$ 0,00')+'</b><span>TICKET MÉDIO</span></div></div>'
+      +(aguardando?'<div class="warnBox">⏳ '+aguardando+' pedido(s) aguardando confirmação manual do Pix. Confira o recebimento e mude o status na aba Pedidos.</div>':'')
+      +'<h3 class="sec">🏆 Mais vendidos</h3>'+top.map(function(p){return '<div class="adminItem"><img src="'+esc(p.imagens[0]||'')+'"><div style="flex:1"><b>'+esc(p.nome)+'</b><div class="cardMeta">'+p.vendidos+' vendidos • '+money(p.preco)+'</div></div></div>';}).join('')
+      +'<h3 class="sec">⚠️ Estoque baixo (≤25)</h3>'+(baixo.length?baixo.map(function(p){return '<div class="adminItem"><img src="'+esc(p.imagens[0]||'')+'"><div style="flex:1"><b>'+esc(p.nome)+'</b><div class="cardMeta">restam '+p.estoque+'</div></div><button class="btnSm" data-action="editProd" data-id="'+p.id+'">Editar</button></div>';}).join(''):'<p class="mut">Nenhum.</p>');
+  }
+  else if(tab==='produtos'){el.innerHTML=adminProductsHTML();bindAdminProducts();}
+  else if(tab==='pedidos'){el.innerHTML=adminOrdersHTML();bindAdminOrders();}
+  else if(tab==='config'){el.innerHTML=adminConfigHTML();bindAdminConfig();}
+  else if(tab==='github'){el.innerHTML=adminGithubHTML();bindAdminGithub();}
+  else if(tab==='estrutura'){
+    var porCat=CATEGORIAS.map(function(c){return '│   ├── '+c+' ('+state.products.filter(function(p){return p.categoria===c;}).length+' produtos)';}).join('\n');
+    el.innerHTML='<h3 class="sec">🗂️ Estrutura da loja / código-fonte</h3><pre class="tree">'
+      +esc('K.L — KORVIL Loja (index.html único, sem build)\n'
+      +'├── Loja\n│   ├── Início (busca texto+voz, filtros, ordenação, ofertas)\n'
+      +'│   ├── Categorias\n'+porCat+'\n'
+      +'│   ├── Favoritos\n│   ├── Produto (galeria, tamanhos, cores, modelos, anexos, relacionados)\n'
+      +'│   └── Assistente K.L (chat + voz, só vende)\n'
+      +'├── Carrinho (cupom '+state.config.couponCode+', frete '+money(state.config.frete)+', grátis ≥ '+money(state.config.freteGratisAcima)+')\n'
+      +'├── Checkout Pix BR Code (EMV + CRC16) → QR + copia e cola\n'
+      +'├── Pedidos do cliente (status + Pix de novo se pendente)\n'
+      +'└── Admin do dono (PIN com hash SHA-256)\n'
+      +'    ├── Dashboard • CRUD de produtos • Pedidos + entregador Pix\n'
+      +'    ├── Configurações • Estrutura • Baixar/Copiar (só admin)\n'
+      +'    └── GitHub: publica produtos.json e index.html em '+state.config.ghOwner+'/'+state.config.ghRepo+'\n'
+      +'Auto-save: localStorage neste aparelho (produtos, carrinho, favoritos, pedidos, config).\n'
+      +'Token GitHub: só na memória da aba. PIN: só hash local. Nada disso vai no download.')
+      +'</pre>';
+  }
+}
+function adminProductsHTML(){
+  var list=state.products.map(function(p){
+    return '<div class="adminItem"><img src="'+esc(p.imagens[0]||'')+'"><div style="flex:1;min-width:0"><b>'+esc(p.nome)+'</b>'
+      +'<div class="cardMeta">'+esc(p.categoria)+' • '+money(p.preco)+' • estoque '+p.estoque+' • '+p.vendidos+' vendidos'+(p.ativo?'':' • <span style="color:#fca5a5">INATIVO</span>')+'</div></div>'
+      +'<button class="btnSm" data-action="editProd" data-id="'+p.id+'">Editar</button>'
+      +'<button class="btnSm rd" data-action="delProd" data-id="'+p.id+'">Excluir</button></div>';
+  }).join('');
+  return '<button class="btn" id="newProdBtn">➕ Novo produto</button>'
+    +'<div id="prodFormBox"></div><h3 class="sec">Produtos ('+state.products.length+')</h3>'+list;
+}
+function prodFormHTML(p){
+  p=p||{id:'',nome:'',categoria:'Moda',subcategoria:'Geral',preco:'',precoOriginal:'',estoque:10,vendidos:0,avaliacao:'5.0',
+    descricao:'',marca:'KORVIL',garantia:'12 meses',peso:'0,5 kg',dimensoes:'30 × 20 × 10 cm',
+    tamanhos:['Único'],cores:['Preto KORVIL'],modelos:[{nome:'Padrão',extra:0},{nome:'Pro',extra:120}],imagens:[''],anexos:[],ativo:true};
+  ui.tempAnexos=JSON.parse(JSON.stringify(p.anexos||[]));
+  return '<div class="panel"><h3 class="sec" style="margin-top:0">'+(p.id?'✏️ Editar produto':'➕ Novo produto')+'</h3>'
+    +'<div class="field"><label>Nome *</label><input id="pf-nome" value="'+esc(p.nome)+'"></div>'
+    +'<div class="f2"><div class="field"><label>Preço (R$) *</label><input id="pf-preco" type="number" step="0.01" min="0" value="'+esc(p.preco)+'"></div>'
+    +'<div class="field"><label>Preço original (R$)</label><input id="pf-precoOriginal" type="number" step="0.01" min="0" value="'+esc(p.precoOriginal)+'"></div></div>'
+    +'<div class="f2"><div class="field"><label>Categoria</label><select id="pf-categoria">'+CATEGORIAS.map(function(c){return '<option'+(c===p.categoria?' selected':'')+'>'+esc(c)+'</option>';}).join('')+'</select></div>'
+    +'<div class="field"><label>Subcategoria</label><input id="pf-subcategoria" value="'+esc(p.subcategoria)+'"></div></div>'
+    +'<div class="f2"><div class="field"><label>Estoque</label><input id="pf-estoque" type="number" min="0" value="'+esc(p.estoque)+'"></div>'
+    +'<div class="field"><label>Vendidos</label><input id="pf-vendidos" type="number" min="0" value="'+esc(p.vendidos)+'"></div></div>'
+    +'<div class="field"><label>Imagem principal (URL)</label><input id="pf-imagem" value="'+esc((p.imagens||[''])[0]||'')+'" placeholder="https://…"></div>'
+    +'<div class="field"><label>…ou foto do aparelho</label><input id="pf-foto" type="file" accept="image/*"></div>'
+    +'<img id="pf-preview" src="'+esc((p.imagens||[''])[0]||'')+'" style="width:110px;height:110px;object-fit:cover;border-radius:13px;margin-top:8px">'
+    +'<div class="field"><label>Outras imagens (URLs separadas por vírgula)</label><input id="pf-imagens2" value="'+esc((p.imagens||[]).slice(1).join(', '))+'"></div>'
+    +'<div class="field"><label>Tamanhos (separados por vírgula)</label><input id="pf-tamanhos" value="'+esc((p.tamanhos||[]).join(', '))+'"></div>'
+    +'<div class="field"><label>Cores (separadas por vírgula)</label><input id="pf-cores" value="'+esc((p.cores||[]).join(', '))+'"></div>'
+    +'<div class="field"><label>Modelos (Nome:+valor, separados por vírgula)</label><input id="pf-modelos" value="'+esc((p.modelos||[]).map(function(m){return m.nome+':'+m.extra;}).join(', '))+'" placeholder="Padrão:0, Pro:120"></div>'
+    +'<div class="field"><label>Descrição</label><textarea id="pf-descricao" rows="3">'+esc(p.descricao)+'</textarea></div>'
+    +'<div class="f2"><div class="field"><label>Marca</label><input id="pf-marca" value="'+esc(p.marca)+'"></div>'
+    +'<div class="field"><label>Garantia</label><input id="pf-garantia" value="'+esc(p.garantia)+'"></div></div>'
+    +'<div class="f2"><div class="field"><label>Peso</label><input id="pf-peso" value="'+esc(p.peso)+'"></div>'
+    +'<div class="field"><label>Dimensões</label><input id="pf-dimensoes" value="'+esc(p.dimensoes)+'"></div></div>'
+    +'<h3 class="sec">Anexos (imagem / vídeo / 360 / documento)</h3><div id="anexosList"></div>'
+    +'<div class="f2"><div class="field"><label>Tipo</label><select id="an-tipo"><option value="imagem">Imagem</option><option value="video">Vídeo</option><option value="360">360°</option><option value="doc">Documento</option></select></div>'
+    +'<div class="field"><label>Nome do anexo</label><input id="an-nome" placeholder="Ex.: Vídeo do produto"></div></div>'
+    +'<div class="field"><label>URL do anexo</label><input id="an-url" placeholder="https://…"></div>'
+    +'<div class="field"><label>…ou arquivo do aparelho</label><input id="an-file" type="file"></div>'
+    +'<button class="btn sec" id="anAddBtn" type="button">➕ Adicionar anexo</button>'
+    +'<label class="toggle" style="margin-top:14px"><input type="checkbox" id="pf-ativo"'+(p.ativo?' checked':'')+'> Produto ativo na loja</label>'
+    +'<button class="btn" id="pfSaveBtn" type="button">💾 Salvar produto</button>'
+    +'<button class="btn sec" id="pfCancelBtn" type="button">Cancelar</button></div>';
+}
+function renderAnexos(){
+  var el=$('anexosList');if(!el)return;
+  el.innerHTML=ui.tempAnexos.length?ui.tempAnexos.map(function(a,i){
+    return '<div class="adminItem"><div style="flex:1;min-width:0"><b>'+esc(a.tipo)+'</b> — '+esc(a.nome||'')+'<div class="cardMeta" style="word-break:break-all">'+esc(String(a.url).slice(0,80))+'</div></div>'
+      +'<button class="btnSm rd" data-action="rmAnexo" data-i="'+i+'">Remover</button></div>';
+  }).join(''):'<p class="mut">Nenhum anexo.</p>';
+}
+function bindAdminProducts(){
+  $('newProdBtn').onclick=function(){ui.editId=null;$('prodFormBox').innerHTML=prodFormHTML(null);bindProdForm();};
+}
+function bindProdForm(){
+  renderAnexos();
+  $('pf-foto').onchange=function(){
+    var f=this.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){$('pf-imagem').value=r.result;$('pf-preview').src=r.result;toast('📷 Foto carregada (salva no aparelho).');};r.readAsDataURL(f);
+  };
+  $('pf-imagem').oninput=function(){$('pf-preview').src=this.value;};
+  $('an-file').onchange=function(){
+    var f=this.files[0];if(!f)return;
+    var r=new FileReader();r.onload=function(){$('an-url').value=r.result;if(!$('an-nome').value)$('an-nome').value=f.name;toast('📎 Arquivo carregado. Toque em Adicionar anexo.');};r.readAsDataURL(f);
+  };
+  $('anAddBtn').onclick=function(){
+    var url=$('an-url').value.trim();if(!url){toast('Informe a URL ou escolha um arquivo.');return;}
+    ui.tempAnexos.push({tipo:$('an-tipo').value,url:url,nome:$('an-nome').value.trim()});
+    $('an-url').value='';$('an-nome').value='';renderAnexos();
+  };
+  $('pfCancelBtn').onclick=function(){$('prodFormBox').innerHTML='';ui.editId=null;};
+  $('pfSaveBtn').onclick=function(){
+    var nome=$('pf-nome').value.trim(),preco=parseFloat($('pf-preco').value);
+    if(!nome||!(preco>0)){toast('Preencha nome e preço.');return;}
+    var modelos=$('pf-modelos').value.split(',').map(function(s){var p=s.split(':');return{nome:(p[0]||'').trim(),extra:parseFloat(p[1])||0};}).filter(function(m){return m.nome;});
+    if(!modelos.length)modelos=[{nome:'Padrão',extra:0}];
+    var imgs=[$('pf-imagem').value.trim()].concat($('pf-imagens2').value.split(',').map(function(s){return s.trim();})).filter(Boolean);
+    var data={nome:nome,preco:preco,precoOriginal:parseFloat($('pf-precoOriginal').value)||preco,
+      categoria:$('pf-categoria').value,subcategoria:$('pf-subcategoria').value.trim()||'Geral',
+      estoque:Math.max(0,parseInt($('pf-estoque').value)||0),vendidos:Math.max(0,parseInt($('pf-vendidos').value)||0),
+      imagens:imgs.length?imgs:IMGS.slice(0,1),
+      tamanhos:$('pf-tamanhos').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+      cores:$('pf-cores').value.split(',').map(function(s){return s.trim();}).filter(Boolean),
+      modelos:modelos,descricao:$('pf-descricao').value.trim(),marca:$('pf-marca').value.trim()||'KORVIL',
+      garantia:$('pf-garantia').value.trim(),peso:$('pf-peso').value.trim(),dimensoes:$('pf-dimensoes').value.trim(),
+      anexos:ui.tempAnexos,ativo:$('pf-ativo').checked};
+    if(ui.editId){Object.assign(prod(ui.editId),data);}
+    else{data.id='p'+Date.now().toString(36);data.avaliacao='5.0';state.products.unshift(data);}
+    save();ui.editId=null;renderAdminTab();toast('✅ Produto salvo (auto-save).');
+  };
+}
+function adminOrdersHTML(){
+  var stats=['Aguardando confirmação','Pago','Enviado','Entregue','Cancelado'];
+  var list=state.orders.length?state.orders.map(function(o){
+    return '<div class="orderCard"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+esc(o.id)+'</b>'
+      +'<span class="statusTag '+statusClass(o.status)+'">'+esc(o.status)+'</span></div>'
+      +'<div class="cardMeta" style="margin:6px 0">'+new Date(o.data).toLocaleString('pt-BR')+' • TXID '+esc(o.txid)+'</div>'
+      +orderItemsHTML(o)
+      +'<div class="cardMeta" style="margin-top:8px">👤 '+esc(o.cliente.nome)+' • 📱 '+esc(o.cliente.whats)+'<br>📍 '+esc(o.cliente.endereco)+', '+esc(o.cliente.numero)+' — '+esc(o.cliente.bairro)+', '+esc(o.cliente.cidade)+'/'+esc(o.cliente.uf)+' • CEP '+esc(o.cliente.cep)+'</div>'
+      +'<div class="totRow grand"><span>Total</span><span>'+money(o.total)+'</span></div>'
+      +'<div class="field"><label>Mudar status</label><select data-order-status="'+esc(o.id)+'">'
+      +stats.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div>'
+      +'<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">'
+      +'<button class="btnSm" data-action="copyOrderPix" data-id="'+esc(o.id)+'">📋 Pix do pedido</button>'
+      +'<button class="btnSm" data-action="delivererFor" data-id="'+esc(o.id)+'">🛵 Pix do entregador</button>'
+      +'<a class="btnSm" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/55'+esc(o.cliente.whats.replace(/\D/g,''))+'">💬 WhatsApp do cliente</a></div></div>';
+  }).join(''):'<div class="empty">Nenhum pedido ainda.</div>';
+  return '<h3 class="sec">📦 Pedidos ('+state.orders.length+')</h3>'+list
+    +'<div class="panel" id="delivererPanel"><h3 class="sec" style="margin-top:0">🛵 Entregador Pix</h3>'
+    +'<p class="mut">Gera um Pix para você pagar o entregador (ex.: o valor do frete do pedido).</p>'
+    +'<div class="field"><label>Chave Pix do entregador</label><input id="ent-chave" placeholder="CPF, telefone, e-mail ou aleatória"></div>'
+    +'<div class="f2"><div class="field"><label>Nome do entregador</label><input id="ent-nome" placeholder="Nome"></div>'
+    +'<div class="field"><label>Cidade</label><input id="ent-cidade" value="'+esc(state.config.pixCity)+'"></div></div>'
+    +'<div class="field"><label>Valor (R$)</label><input id="ent-valor" type="number" step="0.01" min="0" value="'+state.config.frete.toFixed(2)+'"></div>'
+    +'<button class="btn" id="entGenBtn">Gerar Pix do entregador</button>'
+    +'<div id="entResult"></div></div>';
+}
+function bindAdminOrders(){
+  document.querySelectorAll('[data-order-status]').forEach(function(sel){
+    sel.onchange=function(){
+      var o=state.orders.find(function(x){return x.id===sel.dataset.orderStatus;});
+      if(o){o.status=sel.value;save();renderAdminTab();toast('✅ Pedido '+o.id+': '+o.status);}
+    };
+  });
+  $('entGenBtn').onclick=function(){
+    var chave=$('ent-chave').value.trim(),valor=parseFloat($('ent-valor').value);
+    if(!chave||!(valor>0)){toast('Preencha a chave e o valor do entregador.');return;}
+    var code=pixPayload({chave:chave,nome:$('ent-nome').value.trim()||'ENTREGADOR',cidade:$('ent-cidade').value.trim()||state.config.pixCity,valor:valor,txid:newTxid()});
+    $('entResult').innerHTML='<div class="pixCode" style="margin-top:12px">'+esc(code)+'</div>'
+      +'<button class="btn sec" id="entCopyBtn">📋 Copiar Pix do entregador</button>';
+    $('entCopyBtn').onclick=function(){copyText(code,'📋 Pix do entregador copiado!');};
+  };
+}
+function adminConfigHTML(){
+  var c=state.config;
+  return '<div class="panel"><h3 class="sec" style="margin-top:0">⚙️ Configurações da loja</h3>'
+    +'<div class="field"><label>Chave Pix da loja</label><input id="cfg-pixKey" value="'+esc(c.pixKey)+'"></div>'
+    +'<div class="f2"><div class="field"><label>Nome no Pix</label><input id="cfg-pixName" value="'+esc(c.pixName)+'"></div>'
+    +'<div class="field"><label>Cidade no Pix</label><input id="cfg-pixCity" value="'+esc(c.pixCity)+'"></div></div>'
+    +'<div class="f2"><div class="field"><label>Frete (R$)</label><input id="cfg-frete" type="number" step="0.01" min="0" value="'+c.frete+'"></div>'
+    +'<div class="field"><label>Frete grátis acima de (R$)</label><input id="cfg-freteGratisAcima" type="number" step="0.01" min="0" value="'+c.freteGratisAcima+'"></div></div>'
+    +'<div class="f2"><div class="field"><label>Cupom</label><input id="cfg-couponCode" value="'+esc(c.couponCode)+'" style="text-transform:uppercase"></div>'
+    +'<div class="field"><label>Desconto do cupom (%)</label><input id="cfg-couponPct" type="number" min="0" max="90" value="'+c.couponPct+'"></div></div>'
+    +'<button class="btn" id="cfgSaveBtn">💾 Salvar configurações</button></div>'
+    +'<div class="panel"><h3 class="sec" style="margin-top:0">🔐 Trocar PIN do admin</h3>'
+    +'<div class="field"><label>PIN atual</label><input id="pinOld" type="password" inputmode="numeric" autocomplete="off"></div>'
+    +'<div class="field"><label>Novo PIN (mín. 4)</label><input id="pinChangeNew" type="password" inputmode="numeric" autocomplete="off"></div>'
+    +'<button class="btn sec" id="pinChangeBtn">Trocar PIN</button></div>';
+}
+function bindAdminConfig(){
+  $('cfgSaveBtn').onclick=function(){
+    state.config.pixKey=$('cfg-pixKey').value.trim()||state.config.pixKey;
+    state.config.pixName=$('cfg-pixName').value.trim()||state.config.pixName;
+    state.config.pixCity=$('cfg-pixCity').value.trim()||state.config.pixCity;
+    state.config.frete=parseFloat($('cfg-frete').value)||0;
+    state.config.freteGratisAcima=parseFloat($('cfg-freteGratisAcima').value)||0;
+    state.config.couponCode=($('cfg-couponCode').value.trim()||'KORVIL10').toUpperCase();
+    state.config.couponPct=Math.min(90,Math.max(0,parseFloat($('cfg-couponPct').value)||0));
+    save();renderHome();toast('✅ Configurações salvas (auto-save).');
+  };
+  $('pinChangeBtn').onclick=function(){
+    if(sha256($('pinOld').value)!==lsGet(LS_HASH)){toast('❌ PIN atual errado.');return;}
+    var n=$('pinChangeNew').value;if(n.length<4){toast('Novo PIN precisa de pelo menos 4 dígitos.');return;}
+    lsSet(LS_HASH,sha256(n));$('pinOld').value='';$('pinChangeNew').value='';toast('✅ PIN trocado.');
+  };
+}
+/* ---------- GitHub (token só na memória da aba) ---------- */
+function adminGithubHTML(){
+  var c=state.config;
+  return '<div class="panel"><h3 class="sec" style="margin-top:0">🐙 Publicar no GitHub</h3>'
+    +'<p class="mut">Publica <b>produtos.json</b> e/ou o <b>index.html</b> (cópia limpa) no repositório da loja, pela API oficial do GitHub. Só adiciona/atualiza — nunca apaga arquivos.</p>'
+    +'<div class="warnBox">🔐 <b>Correção de segurança:</b> diferente da versão antiga, o token <b>não fica salvo pra sempre</b>. Ele vive só na memória desta aba, some ao fechar, e nunca entra no download/backup. Use um token fino (fine-grained) só deste repositório, com permissão de Contents.</div>'
+    +'<div class="f2"><div class="field"><label>Dono (owner)</label><input id="gh-owner" value="'+esc(c.ghOwner)+'"></div>'
+    +'<div class="field"><label>Repositório</label><input id="gh-repo" value="'+esc(c.ghRepo)+'"></div></div>'
+    +'<div class="field"><label>Branch</label><input id="gh-branch" value="'+esc(c.ghBranch)+'"></div>'
+    +'<div class="field"><label>Token do GitHub (só nesta aba)</label><input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_… (não é salvo)"></div>'
+    +'<button class="btn" id="ghPubProductsBtn">📦 Publicar produtos.json</button>'
+    +'<button class="btn sec" id="ghPubIndexBtn">🌐 Publicar index.html</button>'
+    +'<div id="ghStatus"></div></div>';
+}
+function b64utf8(str){
+  var bytes=new TextEncoder().encode(str),bin='';
+  for(var i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+  return btoa(bin);
+}
+function ghStatus(msg,ok){var el=$('ghStatus');if(el)el.innerHTML='<div class="'+(ok?'okBox':'warnBox')+'">'+msg+'</div>';}
+async function ghPublish(path,content,message){
+  var owner=$('gh-owner').value.trim(),repo=$('gh-repo').value.trim(),branch=$('gh-branch').value.trim()||'main';
+  ghToken=$('gh-token').value.trim();
+  if(!owner||!repo){ghStatus('Preencha dono e repositório.');return;}
+  if(!ghToken){ghStatus('Cole o token do GitHub (ele não fica salvo).');return;}
+  state.config.ghOwner=owner;state.config.ghRepo=repo;state.config.ghBranch=branch;save();
+  var api='https://api.github.com/repos/'+encodeURIComponent(owner)+'/'+encodeURIComponent(repo)+'/contents/'+path;
+  var headers={'Authorization':'Bearer '+ghToken,'Accept':'application/vnd.github+json','Content-Type':'application/json'};
+  ghStatus('⏳ Publicando '+esc(path)+' em '+esc(owner)+'/'+esc(repo)+'…');
+  try{
+    var sha=null;
+    var get=await fetch(api+'?ref='+encodeURIComponent(branch),{headers:headers});
+    if(get.ok){var gj=await get.json();sha=gj.sha;}
+    else if(get.status!==404){throw new Error('GitHub respondeu '+get.status+' ao ler o arquivo. Confira token/repositório.');}
+    var body={message:message,content:b64utf8(content),branch:branch};
+    if(sha)body.sha=sha;
+    var put=await fetch(api,{method:'PUT',headers:headers,body:JSON.stringify(body)});
+    if(!put.ok){var pj=await put.json().catch(function(){return{};});throw new Error('GitHub respondeu '+put.status+': '+(pj.message||'erro ao publicar'));}
+    ghStatus('✅ <b>'+esc(path)+'</b> publicado em <b>'+esc(owner)+'/'+esc(repo)+'</b> ('+esc(branch)+').<br><a href="https://github.com/'+esc(owner)+'/'+esc(repo)+'" target="_blank" rel="noopener">Abrir repositório</a>',true);
+  }catch(e){ghStatus('❌ '+esc(e.message||e));}
+}
+function bindAdminGithub(){
+  $('ghPubProductsBtn').onclick=function(){
+    var data={loja:'K.L — KORVIL Loja',atualizadoEm:new Date().toISOString(),
+      config:{pixKey:state.config.pixKey,pixName:state.config.pixName,pixCity:state.config.pixCity,
+        frete:state.config.frete,freteGratisAcima:state.config.freteGratisAcima,
+        couponCode:state.config.couponCode,couponPct:state.config.couponPct},
+      produtos:state.products};
+    ghPublish('produtos.json',JSON.stringify(data,null,2),'K.L: atualizar produtos.json');
+  };
+  $('ghPubIndexBtn').onclick=function(){ghPublish('index.html',cleanHTML(),'K.L: atualizar index.html da loja');};
+}
+/* ---------- exportação limpa (sem token, sem PIN/hash, sem pedidos) ---------- */
+function cleanHTML(){
+  var clone=document.documentElement.cloneNode(true);
+  clone.querySelectorAll('[data-dynamic]').forEach(function(el){el.innerHTML='';});
+  clone.querySelectorAll('input,textarea').forEach(function(el){el.removeAttribute('value');if(el.tagName==='TEXTAREA')el.textContent='';});
+  var old=clone.querySelector('#kl-seed');if(old)old.remove();
+  var seed=document.createElement('script');seed.id='kl-seed';
+  seed.textContent='window.__KL_SEED__='+JSON.stringify({products:state.products,config:state.config}).replace(/</g,'\\u003c')+';';
+  var main=clone.querySelector('#kl-main');
+  if(main)main.parentNode.insertBefore(seed,main);else clone.querySelector('body').appendChild(seed);
+  var chat=clone.querySelector('#chatPanel');if(chat)chat.classList.remove('on');
+  var pix=clone.querySelector('#pixPanel');if(pix)pix.style.display='none';
+  var adminArea=clone.querySelector('#adminArea');if(adminArea)adminArea.style.display='none';
+  return '<!DOCTYPE html>\n'+clone.outerHTML;
+}
+function downloadClean(){
+  var blob=new Blob([cleanHTML()],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast('⬇️ Arquivo completo baixado (cópia limpa).');
+}
+/* ---------- voz (busca + assistente) ---------- */
+function listen(btn,onText){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('🎤 Voz não suportada neste navegador. Digite, por favor.');return;}
+  var rec=new SR();rec.lang='pt-BR';rec.interimResults=false;
+  if(btn)btn.classList.add('listening');
+  rec.onresult=function(e){onText(e.results[0][0].transcript);};
+  rec.onerror=function(){toast('🎤 Não consegui ouvir. Tente de novo ou digite.');};
+  rec.onend=function(){if(btn)btn.classList.remove('listening');};
+  try{rec.start();}catch(e){if(btn)btn.classList.remove('listening');}
+}
+function speak(txt){
+  if(!ui.chatVoice||!('speechSynthesis' in window))return;
+  try{var u=new SpeechSynthesisUtterance(txt);u.lang='pt-BR';speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+/* ---------- assistente K.L (só vende) ---------- */
+function chatAdd(html,who){
+  var box=$('chatMsgs');var d=document.createElement('div');
+  d.className='msg '+(who||'bot');d.innerHTML=html;box.appendChild(d);box.scrollTop=box.scrollHeight;return d;
+}
+function chatProducts(list){
+  list.slice(0,4).forEach(function(p){
+    chatAdd('<div class="chatProd"><img src="'+esc(p.imagens[0]||'')+'"><div style="flex:1;min-width:0"><b>'+esc(p.nome)+'</b><br>'+money(p.preco)
+      +(descontoPct(p)?' <span style="color:var(--or2)">-'+descontoPct(p)+'%</span>':'')
+      +'</div><button class="btnSm or" data-action="add" data-id="'+p.id+'">🛒</button>'
+      +'<button class="btnSm" data-action="open" data-id="'+p.id+'">Ver</button></div>');
+  });
+}
+function klReply(raw){
+  var q=norm(raw);
+  var say=function(txt){chatAdd(esc(txt));speak(txt);};
+  if(/\b(oi|ola|bom dia|boa tarde|boa noite)\b/.test(q)){say('Oi! Eu sou a K.L, a vendedora da KORVIL Loja 🧡 Me pede assim: "tênis até 200", "ofertas", "moda" ou "carrinho".');return;}
+  if(q.indexOf('carrinho')>-1){
+    var t=cartTotals(state.cart,state.products,state.config,state.couponApplied);
+    say(t.qtd?('Seu carrinho tem '+t.qtd+' item(ns), total '+money(t.total)+' no Pix'+(t.frete===0?', com frete grátis!':'. Frete '+money(t.frete)+'.')):'Seu carrinho está vazio. Quer que eu mostre as ofertas?');
+    if(t.qtd)chatAdd('<button class="btnSm or" data-action="go" data-view="carrinho">Abrir carrinho 🛒</button>');
+    return;
+  }
+  if(q.indexOf('pix')>-1||q.indexOf('pagamento')>-1||q.indexOf('pagar')>-1){
+    say('O pagamento é no Pix: no checkout eu gero o QR code e o copia e cola na hora. Depois de pagar, toque em "Já paguei" — a confirmação é manual, feita pelo dono conferindo o Pix. Cupom de boas-vindas: '+state.config.couponCode+' ('+state.config.couponPct+'% OFF) 🎁');
+    return;
+  }
+  if(q.indexOf('cupom')>-1||q.indexOf('desconto')>-1&&q.indexOf('oferta')===-1){
+    say('Tem cupom de boas-vindas: '+state.config.couponCode+' = '+state.config.couponPct+'% OFF. Aplica no carrinho 😉');
+    return;
+  }
+  if(q.indexOf('frete')>-1){
+    say('Frete de '+money(state.config.frete)+' — e GRÁTIS em compras a partir de '+money(state.config.freteGratisAcima)+' 🚚');
+    return;
+  }
+  if(q.indexOf('pedido')>-1){
+    say(state.orders.length?('Você tem '+state.orders.length+' pedido(s). O último ('+state.orders[0].id+') está: '+state.orders[0].status+'.'):'Você ainda não tem pedidos. Bora comprar? 😄');
+    chatAdd('<button class="btnSm or" data-action="go" data-view="pedidos">Meus pedidos 📦</button>');
+    return;
+  }
+  var maxMatch=q.match(/ate\s*(?:r\$\s*)?(\d+(?:[.,]\d+)?)/);
+  var maxPrice=maxMatch?parseFloat(maxMatch[1].replace(',','.')):null;
+  var catFound=CATEGORIAS.find(function(c){return q.indexOf(norm(c))>-1;});
+  var ofertas=q.indexOf('oferta')>-1||q.indexOf('promocao')>-1;
+  var termos=q.replace(/ate\s*(?:r\$\s*)?\d+(?:[.,]\d+)?/g,'')
+    .replace(/\b(quero|procuro|buscar|busca|mostra|mostrar|ver|tem|algum|alguma|produto|produtos|ofertas|oferta|promocao|de|do|da|um|uma|por favor)\b/g,' ')
+    .replace(/\s+/g,' ').trim();
+  if(catFound)termos=termos.replace(norm(catFound),'').trim();
+  var list=searchProducts(state.products,termos,catFound||'Todas',ofertas,'relevancia');
+  if(maxPrice!==null)list=list.filter(function(p){return p.preco<=maxPrice;});
+  if(!list.length&&termos)list=searchProducts(state.products,'',catFound||'Todas',ofertas,'vendidos').filter(function(p){return maxPrice===null||p.preco<=maxPrice;});
+  if(list.length){
+    say('Achei '+list.length+' opção(ões)'+(catFound?' em '+catFound:'')+(maxPrice!==null?' até '+money(maxPrice):'')+(ofertas?' em oferta':'')+'. Olha essas 👇');
+    chatProducts(list);
+    chatAdd('<button class="btnSm or" data-action="chatSeeAll" data-cat="'+esc(catFound||'Todas')+'" data-q="'+esc(termos)+'" data-off="'+(ofertas?'1':'')+'">Ver tudo na loja</button>');
+  }else{
+    say('Não achei isso agora 😕 Tenta: "tênis", "moda", "tech até 300" ou "ofertas".');
+  }
+}
+function chatSend(){
+  var inp=$('chatText'),v=inp.value.trim();if(!v)return;
+  chatAdd(esc(v),'me');inp.value='';setTimeout(function(){klReply(v);},250);
+}
+/* ---------- eventos ---------- */
+function bindEvents(){
+  document.querySelectorAll('#bottomNav button').forEach(function(b){
+    b.onclick=function(){showView(b.dataset.nav);};
+  });
+  $('adminBtn').onclick=function(){showView('admin');};
+  $('searchInput').addEventListener('input',function(){
+    ui.query=this.value;if(ui.view!=='home')showView('home');else renderHome();
+  });
+  $('voiceSearchBtn').onclick=function(){
+    listen(this,function(txt){$('searchInput').value=txt;ui.query=txt;showView('home');toast('🎤 Buscando: '+txt);});
+  };
+  $('sortSel').onchange=function(){ui.sort=this.value;renderHome();};
+  $('onlyOffers').onchange=function(){ui.onlyOffers=this.checked;renderHome();};
+  $('couponBtn').onclick=function(){
+    var code=$('couponInput').value.trim().toUpperCase();
+    if(code===state.config.couponCode){state.couponApplied=true;save();renderCart();toast('🎁 Cupom aplicado: '+state.config.couponPct+'% OFF!');}
+    else{state.couponApplied=false;save();renderCart();toast('❌ Cupom inválido. Dica: '+state.config.couponCode);}
+  };
+  $('checkoutForm').addEventListener('submit',submitCheckout);
+  $('copyPixBtn').onclick=function(){if(pendingPix)copyText(pendingPix.code,'📋 Código Pix copiado!');};
+  $('paidBtn').onclick=confirmPaid;
+  document.querySelectorAll('#adminTabs .chip').forEach(function(c){
+    c.onclick=function(){ui.adminTab=c.dataset.atab;renderAdminTab();};
+  });
+  $('downloadBtn').onclick=downloadClean;
+  $('copyCodeBtn').onclick=function(){copyText(cleanHTML(),'📋 Código completo copiado (cópia limpa)!');};
+  $('lockAdminBtn').onclick=function(){adminUnlocked=false;ghToken='';showView('home');toast('🔒 Admin trancado.');};
+  $('klFab').onclick=function(){
+    var p=$('chatPanel');p.classList.toggle('on');
+    if(p.classList.contains('on')&&!$('chatMsgs').children.length)
+      chatAdd('Oi! Eu sou a <b>K.L</b> 🧡, a vendedora da KORVIL Loja. Me pede: <i>"tênis até 200"</i>, <i>"ofertas"</i>, <i>"carrinho"</i> ou <i>"pix"</i>.');
+  };
+  $('chatClose').onclick=function(){$('chatPanel').classList.remove('on');if('speechSynthesis' in window)speechSynthesis.cancel();};
+  $('chatVoiceToggle').onclick=function(){ui.chatVoice=!ui.chatVoice;this.textContent=ui.chatVoice?'🔊':'🔇';if(!ui.chatVoice&&'speechSynthesis' in window)speechSynthesis.cancel();};
+  $('chatSend').onclick=chatSend;
+  $('chatText').addEventListener('keydown',function(e){if(e.key==='Enter')chatSend();});
+  $('chatMic').onclick=function(){listen(this,function(txt){chatAdd(esc(txt),'me');klReply(txt);});};
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('[data-action]');if(!el)return;
+    var a=el.dataset.action,id=el.dataset.id;
+    if(a==='go')showView(el.dataset.view);
+    else if(a==='cat'){ui.cat=el.dataset.cat;renderHome();}
+    else if(a==='catGo'){ui.cat=el.dataset.cat;ui.query='';$('searchInput').value='';showView('home');}
+    else if(a==='open'){$('chatPanel').classList.remove('on');openProduct(id);}
+    else if(a==='fav'){
+      var i=state.favorites.indexOf(id);
+      if(i>-1)state.favorites.splice(i,1);else state.favorites.push(id);
+      save();toast(i>-1?'Removido dos favoritos':'❤️ Favoritado!');
+      if(ui.view==='home')renderHome();if(ui.view==='favoritos')renderFavs();if(ui.view==='produto')renderDetail();
+    }
+    else if(a==='add'){addToCart(id);if(ui.view==='carrinho')renderCart();}
+    else if(a==='addDetail'){addToCart(ui.detailId,ui.sel.tamanho,ui.sel.cor,ui.sel.modelo,ui.sel.qtd);}
+    else if(a==='buyNow'){addToCart(ui.detailId,ui.sel.tamanho,ui.sel.cor,ui.sel.modelo,ui.sel.qtd);showView('carrinho');}
+    else if(a==='thumb'){ui.sel.img=parseInt(el.dataset.i)||0;renderDetail();}
+    else if(a==='optTam'){ui.sel.tamanho=el.dataset.v;renderDetail();}
+    else if(a==='optCor'){ui.sel.cor=el.dataset.v;renderDetail();}
+    else if(a==='optMod'){ui.sel.modelo=el.dataset.v;renderDetail();}
+    else if(a==='qtdMais'){var p=prod(ui.detailId);ui.sel.qtd=Math.min(ui.sel.qtd+1,Math.max(1,p?p.estoque:1));renderDetail();}
+    else if(a==='qtdMenos'){ui.sel.qtd=Math.max(1,ui.sel.qtd-1);renderDetail();}
+    else if(a==='cartMais'){var it=state.cart[+el.dataset.i];var pp=prod(it.id);it.qtd=Math.min(it.qtd+1,pp?pp.estoque:99);save();renderCart();}
+    else if(a==='cartMenos'){var it2=state.cart[+el.dataset.i];it2.qtd--;if(it2.qtd<=0)state.cart.splice(+el.dataset.i,1);save();renderCart();}
+    else if(a==='cartRm'){state.cart.splice(+el.dataset.i,1);save();renderCart();}
+    else if(a==='copyOrderPix'){var o=state.orders.find(function(x){return x.id===id;});if(o)copyText(o.pixCode,'📋 Pix do pedido copiado!');}
+    else if(a==='editProd'){ui.editId=id;$('prodFormBox').innerHTML=prodFormHTML(prod(id));bindProdForm();$('prodFormBox').scrollIntoView({behavior:'smooth'});}
+    else if(a==='delProd'){if(confirm('Excluir este produto da loja?')){state.products=state.products.filter(function(p){return p.id!==id;});save();renderAdminTab();toast('Produto excluído.');}}
+    else if(a==='rmAnexo'){ui.tempAnexos.splice(+el.dataset.i,1);renderAnexos();}
+    else if(a==='delivererFor'){var o2=state.orders.find(function(x){return x.id===id;});if(o2){$('ent-valor').value=o2.frete.toFixed(2);$('delivererPanel').scrollIntoView({behavior:'smooth'});toast('🛵 Valor do frete do pedido '+o2.id+' preenchido.');}}
+    else if(a==='chatSeeAll'){ui.cat=el.dataset.cat;ui.query=el.dataset.q;$('searchInput').value=ui.query;ui.onlyOffers=el.dataset.off==='1';$('onlyOffers').checked=ui.onlyOffers;$('chatPanel').classList.remove('on');showView('home');}
+  });
+}
+function init(){
+  bindEvents();updateBadge();showView('home');
+}
+if(typeof document!=='undefined'&&document.getElementById('app'))init();
+if(typeof module!=='undefined'&&module.exports){
+  module.exports={seedProducts:seedProducts,pixPayload:pixPayload,crc16:crc16,cartTotals:cartTotals,
+    searchProducts:searchProducts,sha256:sha256,descontoPct:descontoPct,CONFIG_PADRAO:CONFIG_PADRAO,CATEGORIAS:CATEGORIAS};
+}
+</script>
+</body>
+</html>
