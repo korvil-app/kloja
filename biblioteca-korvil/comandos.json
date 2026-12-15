@@ -1,0 +1,59 @@
+{
+  "ia": "K.L / KORVIL Loja",
+  "repo": "kloja",
+  "nicho": "Marketplace oficial",
+  "comandos": [
+    {
+      "nome": "Vitrine e catálogo de produtos",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Carrinho e cálculo de compra",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Checkout e pagamento",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Produtos oficiais KORVIL",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Comissão e dropshipping",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Recomendação de produto",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Promoções",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Pedidos e entrega",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Loja de cada setor",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Vender serviços e produtos das IAs",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
