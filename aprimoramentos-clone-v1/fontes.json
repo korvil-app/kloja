@@ -1,0 +1,26 @@
+{
+  "confirmadasEm": "2026-12-15",
+  "fontes": [
+    {
+      "ia": "ChatGPT",
+      "tema": "solucoes para varejo e experiencias de compra",
+      "url": "https://openai.com/solutions/"
+    },
+    {
+      "ia": "Gemini",
+      "tema": "compras com inteligencia artificial, comparacao de produtos e checkout agentico com supervisao",
+      "url": "https://blog.google/products-and-platforms/products/search/google-search-ai-mode-update/"
+    },
+    {
+      "ia": "Meta AI",
+      "tema": "Marketplace com integracoes de inteligencia artificial e checkout com total antecipado",
+      "url": "https://about.fb.com/news/2025/11/facebook-marketplace-gets-a-glow-up/"
+    },
+    {
+      "ia": "Groq",
+      "tema": "baixa latencia para decisoes em tempo real",
+      "url": "https://console.groq.com/docs/libraries"
+    }
+  ],
+  "naoConfirmado": "Grok e Muse da Meta em pagina oficial especifica de compras nao confirmados nesta busca; nao inventado."
+}
