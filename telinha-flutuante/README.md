@@ -8,6 +8,10 @@ Pasta **nova**, adicionada por fora. **Nada dentro da K.L foi mudado** — nenhu
 - **Página `index.html`** desta pasta: baixar/instalar o APK e testar a telinha dentro da página (mini player arrastável + PiP do navegador quando liberado).
 
 > Limite real: a K.L instalada pelo navegador (PWA), sozinha, **não flutua por cima de outros apps**. Quem faz isso é este APK nativo baseado nela.
+>
+> A telinha da página web é **só referência visual** — ela flutua dentro da página e **não é a entrega**. A entrega é o APK: bolha e playerzinho são **janela de sistema** (`TYPE_APPLICATION_OVERLAY`, serviço em primeiro plano), fora da interface do app.
+>
+> **Teste que vale:** abrir a K.L no APK → tocar na bolha → permitir “exibir sobre outros apps” → **sair para a tela inicial e abrir outro app** → a bolha/playerzinho continuam lá, fora da interface, arrastáveis para qualquer lugar. Se não continuar fora, não está pronto.
 
 ## Instalar no celular (passo a passo)
 
