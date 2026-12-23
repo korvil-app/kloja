@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="./manifest.json" />
+<meta name="theme-color" content="#050b14" />
+<title>K.L Telinha — bolha flutuante de vídeo</title>
+<!-- Pasta nova adicionada por fora: nada dentro da K.L foi mudado.
+     A K.L instalada pelo navegador (PWA) sozinha não flutua sobre outros apps;
+     quem faz isso é o APK nativo K.L Telinha desta pasta (botão de baixar abaixo). -->
+<style>
+  :root{
+    --bg:#030014; --panel:#0b0620; --panel2:#120a33;
+    --line:rgba(124,92,255,.45); --txt:#f2efff; --muted:#b9b0e6;
+    --purple:#8b5cff; --blue:#00c2ff; --cyan:#5ff2ff;
+    --safe-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100dvh; color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(0,194,255,.20), transparent 60%),
+      radial-gradient(800px 520px at -10% 30%, rgba(139,92,255,.28), transparent 60%),
+      linear-gradient(180deg,#05001c, var(--bg) 55%, #01000a);
+    padding:14px 14px calc(18px + var(--safe-bottom));
+    overflow-x:hidden;
+  }
+  #safeProbe{position:fixed;left:0;bottom:0;width:1px;height:var(--safe-bottom);pointer-events:none;visibility:hidden}
+  .wrap{max-width:920px;margin:0 auto}
+  h1{font-size:clamp(22px,5.4vw,36px);line-height:1.12;margin:4px 0 6px;letter-spacing:.2px}
+  h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);margin:0 0 12px;font-size:15px;line-height:1.45}
+  /* espaço reservado pro player expandido (ele é fixo e flutua por cima) */
+  #stage{width:min(100%,calc(52dvh * 16 / 9));margin:0 auto;aspect-ratio:16/9;border:1px dashed rgba(124,92,255,.35);border-radius:18px;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;text-align:center;padding:16px;
+    background:rgba(11,6,32,.35)}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  button{font:inherit;cursor:pointer;border-radius:14px;min-height:44px;padding:10px 16px;
+    border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-weight:650}
+  button:active{transform:scale(.98)}
+  button.primary{background:linear-gradient(90deg,#5b2bff,#0077ff);border-color:transparent;
+    box-shadow:0 0 18px rgba(0,140,255,.45),0 0 26px rgba(139,92,255,.35)}
+  #apkBtn{width:100%;min-height:60px;font-size:18px;border-radius:16px;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:2px;padding:12px}
+  #apkBtn small{font-size:12.5px;font-weight:550;color:#d9d2ff;opacity:.92}
+  .diff{display:grid;gap:10px;margin:6px 0 4px}
+  @media(min-width:720px){.diff{grid-template-columns:repeat(3,1fr)}}
+  .diff article{background:rgba(11,6,32,.72);border:1px solid rgba(124,92,255,.30);border-radius:16px;padding:13px 14px}
+  .diff h2{font-size:15px;margin:0 0 5px;display:flex;align-items:center;gap:8px}
+  .diff p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue);flex:none}
+  .dot.p{background:var(--purple);box-shadow:0 0 10px var(--purple)}
+  .dot.c{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .hint{color:var(--muted);font-size:13px;line-height:1.55;margin:12px 2px 0}
+  .hint b{color:var(--txt)}
+
+  /* ===== TELINHA FLUTUANTE ===== */
+  #player{
+    position:fixed;z-index:50;left:14px;top:14px;width:min(920px,calc(100vw - 28px));
+    aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;
+    border:1px solid rgba(95,242,255,.55);
+    box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 1px rgba(139,92,255,.35),0 0 34px rgba(0,140,255,.35);
+    touch-action:none;user-select:none;-webkit-user-select:none;outline:none;
+  }
+  #player.snap{transition:left .34s cubic-bezier(.22,1,.36,1),top .34s cubic-bezier(.22,1,.36,1),width .34s cubic-bezier(.22,1,.36,1)}
+  #player:focus-visible{box-shadow:0 18px 50px rgba(0,0,0,.65),0 0 0 2px var(--cyan),0 0 34px rgba(0,140,255,.5)}
+  #screen{position:absolute;inset:0;width:100%;height:100%;display:block;background:#02000f}
+  #video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;display:none}
+  #player.has-video #video{display:block}
+  #player.has-video #screen{display:none}
+  .bar{position:absolute;left:0;right:0;display:flex;align-items:center;gap:6px;padding:8px;
+    background:linear-gradient(180deg,rgba(2,0,20,.78),transparent);z-index:3}
+  .bar.top{top:0;cursor:grab}
+  .bar.bottom{bottom:0;background:linear-gradient(0deg,rgba(2,0,20,.85),transparent);padding-top:22px}
+  .bar:active{cursor:grabbing}
+  .grip{color:var(--cyan);font-size:15px;letter-spacing:2px;padding:0 2px;flex:none}
+  .ptitle{font-size:12px;font-weight:800;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+  .ptitle span{color:var(--cyan)}
+  .iconbtn{flex:none;width:40px;height:40px;min-height:40px;padding:0;border-radius:12px;font-size:17px;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;background:rgba(18,10,51,.82)}
+  .iconbtn.wide{width:auto;padding:0 12px;font-size:13px;font-weight:800;letter-spacing:.4px}
+  #time{font-size:12px;color:#e6e1ff;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 2px}
+  #progressWrap{position:absolute;left:10px;right:10px;bottom:52px;height:22px;z-index:3;display:flex;align-items:center;cursor:pointer}
+  #progressTrack{height:5px;width:100%;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden}
+  #progressFill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--purple))}
+  #resize{position:absolute;right:0;bottom:0;width:40px;height:40px;z-index:4;cursor:nwse-resize;
+    background:linear-gradient(135deg,transparent 55%,rgba(95,242,255,.85) 56%,rgba(95,242,255,.85) 64%,transparent 65%,transparent 74%,rgba(139,92,255,.9) 75%,rgba(139,92,255,.9) 83%,transparent 84%)}
+  #player.mini .ptitle{font-size:10.5px;letter-spacing:1px}
+  #player.mini .ptitle span{display:none}
+  #player.mini .grip{display:none}
+  #player.mini #time{display:none}
+  #reopen{position:fixed;z-index:50;right:14px;bottom:calc(14px + var(--safe-bottom));display:none;
+    align-items:center;gap:8px;min-height:52px;border-radius:99px;padding:12px 18px;font-size:15px}
+  #reopen.show{display:inline-flex}
+  #toast{position:fixed;z-index:60;left:50%;transform:translate(-50%,16px);bottom:calc(18px + var(--safe-bottom));
+    max-width:min(92vw,520px);background:#160b3d;border:1px solid var(--line);color:var(--txt);
+    padding:12px 16px;border-radius:14px;font-size:14px;line-height:1.45;text-align:center;opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){#player.snap{transition:none}}
+</style>
+</head>
+<body>
+<div id="safeProbe" aria-hidden="true"></div>
+<main class="wrap">
+  <h1>K.L <span class="grad">Telinha</span> ⚡</h1>
+  <p class="sub">Bolha redonda flutuante de vídeo, igual ao ícone que boia sobre a tela: no APK ela fica por cima da K.L e dos outros apps, você arrasta pra qualquer lugar, toca nela e abre o playerzinho arrastável. <b>Nada dentro da K.L muda</b> — é só esta função adicionada por fora. Aqui na página dá pra testar a telinha: toque em <b>Reduzir</b>, ela encolhe pro canto inferior direito e gruda no canto mais perto ao soltar.</p>
+
+  <div id="stage" aria-hidden="true">A telinha expandida fica aqui.<br>Reduza e arraste: ela flutua por cima de tudo nesta página.</div>
+
+  <div class="actions">
+    <button id="toggleSize" class="primary" type="button">⤡ Reduzir pro canto</button>
+    <button id="pipBtn2" type="button">📌 PiP nativo (por cima de outros apps)</button>
+    <button id="loadBtn" type="button">🎬 Carregar um vídeo meu</button>
+    <input id="fileInput" type="file" accept="video/*" hidden />
+  </div>
+
+  <button id="apkBtn" class="primary" type="button">
+    📲 Baixar o APK K.L Telinha
+    <small id="apkStatus">App separado da K.L do navegador · abre a K.L original + a bolha flutuante por cima</small>
+  </button>
+  <p class="hint"><b>Instalar no celular:</b> 1) toque no botão e abra o arquivo <b>korvil-kl-telinha.apk</b> baixado; 2) se pedir, permita instalar apps desta origem; 3) abra o <b>K.L Telinha</b> — a K.L abre normal, com a bolha ▶ no canto; 4) toque na bolha e permita <b>“exibir sobre outros apps”</b>; 5) arraste a bolha pra onde quiser, toque nela e o playerzinho abre (Arquivo do celular, Link .mp4, PiP nativo, — volta pra bolha, ✕ fecha).<br>
+  APK de teste (29 KB), assinatura local de teste · SHA-256: dad6d8ddf8657b6ec778c447c39f06352884d7c3ef5670292d48e5abef532d0b</p>
+
+  <section class="diff" aria-label="Diferença entre os modos">
+    <article>
+      <h2><span class="dot"></span>Nesta página</h2>
+      <p>A telinha flutua <b>dentro desta página</b>: arrasta pra qualquer direção e gruda nos cantos.</p>
+    </article>
+    <article>
+      <h2><span class="dot p"></span>PiP nativo</h2>
+      <p>Com vídeo tocando, o botão <b>PiP</b> joga a telinha <b>por cima de outros apps</b>, igual ao YouTube — se o navegador do celular liberar.</p>
+    </article>
+    <article>
+      <h2><span class="dot c"></span>APK instalado</h2>
+      <p>No app instalado, a telinha flutua <b>por cima dos outros apps de verdade</b>, sem depender de vídeo nem de navegador.</p>
+    </article>
+  </section>
+
+  <p class="hint"><b>Gestos:</b> arrastar = mover · puxar o cantinho azul = mudar o tamanho · toque duplo = reduzir/expandir · <b>✕</b> = fechar (reabre no botão que aparece).</p>
+
+  <div class="actions">
+    <button id="downloadBtn" type="button">⬇ Baixar este arquivo (index.html)</button>
+    <button id="copyBtn" type="button">⧉ Copiar código completo</button>
+  </div>
+</main>
+
+<!-- ===== A TELINHA ===== -->
+<div id="player" tabindex="0" role="region" aria-label="Telinha flutuante. Arraste para mover.">
+  <canvas id="screen" width="960" height="540" aria-label="Animação do núcleo KORVIL"></canvas>
+  <video id="video" playsinline webkit-playsinline></video>
+  <video id="pipVideo" playsinline muted style="display:none"></video>
+
+  <div class="bar top" id="dragBar">
+    <span class="grip" aria-hidden="true">⠿</span>
+    <span class="ptitle">TELINHA <span>FLUTUANTE</span> ⚡</span>
+    <button class="iconbtn" id="pipBtn" type="button" aria-label="Flutuar nativo por cima de outros apps (PiP)" title="PiP nativo">📌</button>
+    <button class="iconbtn" id="sizeBtn" type="button" aria-label="Reduzir ou expandir" title="Reduzir / expandir">⤡</button>
+    <button class="iconbtn" id="closeBtn" type="button" aria-label="Fechar telinha" title="Fechar">✕</button>
+  </div>
+
+  <div id="progressWrap" aria-label="Progresso"><div id="progressTrack"><div id="progressFill"></div></div></div>
+
+  <div class="bar bottom">
+    <button class="iconbtn" id="playBtn" type="button" aria-label="Pausar" title="Play / pausa">⏸</button>
+    <span id="time">0:00</span>
+    <span style="flex:1"></span>
+    <button class="iconbtn wide" id="miniBtn" type="button">⤡ Reduzir</button>
+  </div>
+  <div id="resize" aria-hidden="true"></div>
+</div>
+
+<button id="reopen" class="primary" type="button">▶ Abrir telinha</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   LINK DO APK: colar aqui o endereço final do APK postado na
+   pasta específica do repositório. Enquanto estiver vazio, o
+   botão avisa que o link ainda vai entrar (APK não prometido).
+   ============================================================ */
+var APK_URL = "";
+
+var player = document.getElementById("player");
+var stage = document.getElementById("stage");
+var canvas = document.getElementById("screen");
+var ctx = canvas.getContext("2d");
+var video = document.getElementById("video");
+var pipVideo = document.getElementById("pipVideo");
+var playBtn = document.getElementById("playBtn");
+var sizeBtn = document.getElementById("sizeBtn");
+var miniBtn = document.getElementById("miniBtn");
+var toggleSize = document.getElementById("toggleSize");
+var timeEl = document.getElementById("time");
+var fill = document.getElementById("progressFill");
+var toast = document.getElementById("toast");
+var reopen = document.getElementById("reopen");
+
+var mini = false, playing = true, hasVideo = false, elapsed = 0, lastT = performance.now();
+var toastTimer = null;
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 4200);
+}
+function safeBottom(){ return document.getElementById("safeProbe").offsetHeight || 0; }
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+
+/* ---------- posição / tamanho ---------- */
+function expandedWidth(){ return stage.clientWidth || Math.min(920, window.innerWidth - 28); }
+function miniWidth(){ return clamp(window.innerWidth * 0.62, 190, 330); }
+function place(left, top, width, animate){
+  if (animate) player.classList.add("snap"); else player.classList.remove("snap");
+  player.style.width = width + "px";
+  player.style.left = left + "px";
+  player.style.top = top + "px";
+}
+function expand(animate){
+  mini = false;
+  player.classList.remove("mini");
+  var r = stage.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > window.innerHeight) {
+    stage.scrollIntoView({ block: "center" });
+    r = stage.getBoundingClientRect();
+  }
+  var w = expandedWidth();
+  var h = w * 9 / 16;
+  var left = r.left + (r.width - w) / 2;
+  var top = r.top + (r.height - h) / 2;
+  place(left, top, w, animate !== false);
+  syncLabels();
+}
+function goMini(corner, animate){
+  mini = true;
+  player.classList.add("mini");
+  var w = miniWidth(), h = w * 9 / 16, m = 12;
+  var right = window.innerWidth - w - m;
+  var bottom = window.innerHeight - h - m - safeBottom();
+  var pos = {
+    "br":[right, bottom], "bl":[m, bottom],
+    "tr":[right, m],      "tl":[m, m]
+  }[corner || "br"];
+  place(pos[0], pos[1], w, animate !== false);
+  syncLabels();
+}
+function syncLabels(){
+  var label = mini ? "⤢ Expandir" : "⤡ Reduzir";
+  miniBtn.textContent = label;
+  sizeBtn.textContent = mini ? "⤢" : "⤡";
+  toggleSize.textContent = mini ? "⤢ Expandir telinha" : "⤡ Reduzir pro canto";
+}
+function toggleMini(){ if (mini) expand(); else goMini("br"); }
+sizeBtn.addEventListener("click", toggleMini);
+miniBtn.addEventListener("click", toggleMini);
+toggleSize.addEventListener("click", toggleMini);
+
+/* ---------- arrastar pra qualquer direção + grudar no canto ---------- */
+var drag = null;
+player.addEventListener("pointerdown", function(e){
+  if (e.target.closest("button") || e.target.id === "progressWrap" || e.target.closest("#progressWrap")) return;
+  if (e.target.id === "resize") return;
+  var r = player.getBoundingClientRect();
+  drag = { dx: e.clientX - r.left, dy: e.clientY - r.top, moved:false, t:Date.now() };
+  player.classList.remove("snap");
+  player.setPointerCapture(e.pointerId);
+});
+player.addEventListener("pointermove", function(e){
+  if (!drag) return;
+  var w = player.offsetWidth, h = player.offsetHeight;
+  var left = clamp(e.clientX - drag.dx, -w * 0.55, window.innerWidth - w * 0.45);
+  var top  = clamp(e.clientY - drag.dy, 4, window.innerHeight - h * 0.45);
+  if (Math.abs(e.clientX - (player.offsetLeft + drag.dx)) + Math.abs(e.clientY - (player.offsetTop + drag.dy)) > 4) drag.moved = true;
+  player.style.left = left + "px";
+  player.style.top = top + "px";
+});
+function endDrag(){
+  if (!drag) return;
+  var wasDrag = drag.moved;
+  drag = null;
+  if (!wasDrag) return;
+  /* soltou: se estiver grande, vira mini; gruda no canto mais perto */
+  var r = player.getBoundingClientRect();
+  var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  var corner = (cy < window.innerHeight / 2 ? "t" : "b") + (cx < window.innerWidth / 2 ? "l" : "r");
+  goMini(corner);
+}
+player.addEventListener("pointerup", endDrag);
+player.addEventListener("pointercancel", endDrag);
+player.addEventListener("dblclick", function(e){
+  if (e.target.closest("button")) return;
+  toggleMini();
+});
+
+/* ---------- redimensionar puxando o cantinho ---------- */
+var rez = null;
+document.getElementById("resize").addEventListener("pointerdown", function(e){
+  e.stopPropagation();
+  rez = { x: e.clientX, w: player.offsetWidth };
+  player.classList.remove("snap");
+  e.target.setPointerCapture(e.pointerId);
+});
+document.getElementById("resize").addEventListener("pointermove", function(e){
+  if (!rez) return;
+  var w = clamp(rez.w + (e.clientX - rez.x), 170, Math.min(920, window.innerWidth - 16));
+  player.style.width = w + "px";
+  mini = w < expandedWidth() - 40;
+  player.classList.toggle("mini", mini);
+  syncLabels();
+});
+document.getElementById("resize").addEventListener("pointerup", function(){ rez = null; });
+
+/* teclado: setas movem a telinha */
+player.addEventListener("keydown", function(e){
+  var step = e.shiftKey ? 40 : 14, l = player.offsetLeft, t = player.offsetTop;
+  if (e.key === "ArrowLeft") l -= step;
+  else if (e.key === "ArrowRight") l += step;
+  else if (e.key === "ArrowUp") t -= step;
+  else if (e.key === "ArrowDown") t += step;
+  else return;
+  e.preventDefault();
+  if (!mini) { mini = true; player.classList.add("mini"); player.style.width = miniWidth() + "px"; syncLabels(); }
+  player.style.left = clamp(l, 4, window.innerWidth - player.offsetWidth - 4) + "px";
+  player.style.top = clamp(t, 4, window.innerHeight - player.offsetHeight - 4) + "px";
+});
+window.addEventListener("resize", function(){ if (mini) goMini("br", false); else expand(false); });
+
+/* ---------- fechar / reabrir ---------- */
+document.getElementById("closeBtn").addEventListener("click", function(){
+  player.style.display = "none";
+  reopen.classList.add("show");
+});
+reopen.addEventListener("click", function(){
+  player.style.display = "";
+  reopen.classList.remove("show");
+  goMini("br");
+});
+
+/* ---------- play / pausa + progresso ---------- */
+function setPlaying(p){
+  playing = p;
+  playBtn.textContent = p ? "⏸" : "▶";
+  playBtn.setAttribute("aria-label", p ? "Pausar" : "Tocar");
+  if (hasVideo) { if (p) video.play().catch(function(){}); else video.pause(); }
+}
+playBtn.addEventListener("click", function(){ setPlaying(!playing); });
+document.getElementById("progressWrap").addEventListener("pointerdown", function(e){
+  if (!hasVideo || !video.duration) return;
+  var r = e.currentTarget.getBoundingClientRect();
+  video.currentTime = clamp((e.clientX - r.left) / r.width, 0, 1) * video.duration;
+});
+
+/* ---------- carregar vídeo do próprio celular ---------- */
+var fileInput = document.getElementById("fileInput");
+document.getElementById("loadBtn").addEventListener("click", function(){ fileInput.click(); });
+fileInput.addEventListener("change", function(){
+  var f = fileInput.files && fileInput.files[0];
+  if (!f) return;
+  video.src = URL.createObjectURL(f);
+  hasVideo = true;
+  player.classList.add("has-video");
+  setPlaying(true);
+  showToast("Vídeo carregado ⚡ Agora o botão 📌 PiP joga a telinha por cima de outros apps.");
+});
+
+/* ---------- PiP NATIVO (por cima de outros apps) ---------- */
+function pipError(){
+  showToast("Este navegador não liberou o PiP nativo aqui. Abra esta página no Chrome do celular — ou use o APK instalado, que flutua por cima de tudo.");
+}
+function nativePiP(){
+  if (document.pictureInPictureElement) {
+    document.exitPictureInPicture().catch(function(){});
+    return;
+  }
+  if (!document.pictureInPictureEnabled) { pipError(); return; }
+  var target = hasVideo ? video : pipVideo;
+  var start = function(){
+    target.play().then(function(){
+      return target.requestPictureInPicture();
+    }).then(function(){
+      showToast("Telinha nativa ligada 📌 Ela fica por cima dos outros apps — arraste pra onde quiser.");
+    }).catch(pipError);
+  };
+  if (!hasVideo) {
+    /* sem vídeo carregado: transmite a animação pra um vídeo oculto e flutua ele */
+    if (!canvas.captureStream) { pipError(); return; }
+    if (!pipVideo.srcObject) pipVideo.srcObject = canvas.captureStream(30);
+    setPlaying(true);
+  }
+  start();
+}
+document.getElementById("pipBtn").addEventListener("click", nativePiP);
+document.getElementById("pipBtn2").addEventListener("click", nativePiP);
+
+/* ---------- botão APK: no repositório o APK fica em texto base64
+   (o envio aceita só texto); aqui ele é remontado como .apk de verdade e baixado. ---------- */
+document.getElementById("apkBtn").addEventListener("click", function(){
+  var status = document.getElementById("apkStatus");
+  status.textContent = "Preparando o APK…";
+  fetch("./korvil-kl-telinha.apk.b64", {cache: "no-store"})
+    .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+    .then(function(b64){
+      var bin = atob(b64.replace(/\s+/g, ""));
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([bytes],
+        {type: "application/vnd.android.package-archive"}));
+      var a = document.createElement("a");
+      a.href = url; a.download = "korvil-kl-telinha.apk";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 8000);
+      status.textContent = "APK baixado: abra o korvil-kl-telinha.apk para instalar 📲";
+    })
+    .catch(function(e){
+      status.textContent = "Não consegui preparar o APK (" + e.message + "). Tente de novo com internet.";
+    });
+});
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(function(){});
+}
+
+/* ---------- baixar / copiar o arquivo completo ---------- */
+function fullCode(){
+  var clone = document.documentElement.cloneNode(true);
+  var p = clone.querySelector("#player");
+  if (p) { p.removeAttribute("style"); p.classList.remove("mini","snap","has-video"); }
+  var t = clone.querySelector("#toast"); if (t) { t.textContent = ""; t.classList.remove("show"); }
+  var v = clone.querySelector("#video"); if (v) v.removeAttribute("src");
+  return "<!doctype html>\n" + clone.outerHTML;
+}
+document.getElementById("downloadBtn").addEventListener("click", function(){
+  var blob = new Blob([fullCode()], { type: "text/html;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  showToast("Arquivo index.html baixado ⬇ É só abrir no celular ou postar na pasta do repositório.");
+});
+document.getElementById("copyBtn").addEventListener("click", function(){
+  var code = fullCode();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(code).then(function(){
+      showToast("Código completo copiado ⧉ Cola onde quiser.");
+    }).catch(function(){ showToast("Não consegui copiar aqui — usa o botão de baixar o arquivo."); });
+  } else {
+    showToast("Cópia não liberada neste navegador — usa o botão de baixar o arquivo.");
+  }
+});
+
+/* ---------- animação do núcleo (o “vídeo” de demonstração) ---------- */
+var particles = [];
+for (var i = 0; i < 70; i++) particles.push({
+  a: Math.random() * Math.PI * 2, r: 60 + Math.random() * 230,
+  s: (Math.random() * 0.5 + 0.15) * (Math.random() < 0.5 ? 1 : -1),
+  sz: Math.random() * 2.4 + 0.8, hue: Math.random() < 0.5 ? "#00c2ff" : "#8b5cff"
+});
+function bolt(x, y, len, ang, seed){
+  ctx.beginPath(); ctx.moveTo(x, y);
+  var px = x, py = y;
+  for (var k = 1; k <= 5; k++){
+    var jitter = Math.sin(seed * 12.9898 + k * 78.233 + Math.floor(elapsed * 6)) * 14;
+    px = x + Math.cos(ang) * len * k / 5 + Math.cos(ang + Math.PI/2) * jitter;
+    py = y + Math.sin(ang) * len * k / 5 + Math.sin(ang + Math.PI/2) * jitter;
+    ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+}
+function draw(){
+  var W = canvas.width, H = canvas.height, cx = W/2, cy = H/2, t = elapsed;
+  var g = ctx.createRadialGradient(cx, cy, 10, cx, cy, W * 0.62);
+  g.addColorStop(0, "#1b0b4d"); g.addColorStop(0.55, "#07001f"); g.addColorStop(1, "#01000a");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+  particles.forEach(function(p){
+    var a = p.a + t * p.s * 0.35;
+    var x = cx + Math.cos(a) * p.r * 1.55, y = cy + Math.sin(a) * p.r * 0.72;
+    ctx.globalAlpha = 0.55 + 0.45 * Math.sin(t * 2 + p.a * 5);
+    ctx.fillStyle = p.hue;
+    ctx.beginPath(); ctx.arc(x, y, p.sz, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+
+  [150, 112, 76].forEach(function(r, idx){
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, r * 1.5, r * 0.78, Math.sin(t * 0.4 + idx) * 0.35, 0, Math.PI * 2);
+    ctx.strokeStyle = idx === 1 ? "rgba(95,242,255,.85)" : "rgba(139,92,255,.75)";
+    ctx.lineWidth = idx === 1 ? 3 : 2;
+    ctx.shadowColor = idx === 1 ? "#00c2ff" : "#8b5cff";
+    ctx.shadowBlur = 16;
+    ctx.stroke();
+  });
+  ctx.shadowBlur = 0;
+
+  ctx.strokeStyle = "rgba(160,240,255,.9)"; ctx.lineWidth = 2.4;
+  ctx.shadowColor = "#00c2ff"; ctx.shadowBlur = 14;
+  for (var b = 0; b < 4; b++) bolt(cx, cy, 190, t * 0.7 + b * Math.PI / 2, b + 1);
+  ctx.shadowBlur = 0;
+
+  var pulse = 34 + Math.sin(t * 3.2) * 5;
+  var cg = ctx.createRadialGradient(cx, cy, 2, cx, cy, pulse * 2.1);
+  cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.35, "#5ff2ff");
+  cg.addColorStop(0.7, "rgba(139,92,255,.75)"); cg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = cg;
+  ctx.beginPath(); ctx.arc(cx, cy, pulse * 2.1, 0, Math.PI * 2); ctx.fill();
+
+  ctx.fillStyle = "rgba(242,239,255,.92)";
+  ctx.font = "800 30px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText("KORVIL", cx, cy + 102);
+  ctx.font = "600 15px system-ui, sans-serif";
+  ctx.fillStyle = "rgba(185,176,230,.9)";
+  ctx.fillText(playing ? "núcleo ligado ⚡ arraste a telinha" : "pausado — toque no ▶", cx, cy + 128);
+}
+function loop(now){
+  var dt = Math.min(0.05, (now - lastT) / 1000);
+  lastT = now;
+  if (playing && !hasVideo) elapsed += dt;
+  if (!hasVideo) {
+    draw();
+    timeEl.textContent = fmt(elapsed);
+    fill.style.width = ((elapsed % 60) / 60 * 100) + "%";
+  } else if (video.duration) {
+    timeEl.textContent = fmt(video.currentTime) + " / " + fmt(video.duration);
+    fill.style.width = (video.currentTime / video.duration * 100) + "%";
+  }
+  requestAnimationFrame(loop);
+}
+
+/* início: expandida no palco, tocando sozinha */
+expand(false);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
