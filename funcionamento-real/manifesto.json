@@ -1,0 +1,59 @@
+{
+  "ia": "K.L",
+  "repo": "korvil-app/kloja",
+  "funcao": "so vende: loja, catalogo e pedidos",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "Medusa",
+      "url": "https://github.com/medusajs/medusa",
+      "licenca": "MIT core",
+      "uso": "loja online"
+    },
+    {
+      "nome": "Dexie",
+      "url": "https://github.com/dexie/Dexie.js",
+      "licenca": "Apache-2.0",
+      "uso": "catalogo local"
+    }
+  ],
+  "categorias": {
+    "catalogo": [
+      "listar-produtos",
+      "buscar-produto",
+      "detalhe-produto",
+      "estoque",
+      "preco-promocao"
+    ],
+    "pedidos": [
+      "carrinho",
+      "fechar-pedido",
+      "status-pedido",
+      "historico-pedidos",
+      "cancelar-pedido"
+    ],
+    "cliente": [
+      "cadastro-cliente",
+      "endereco-entrega",
+      "frete-base",
+      "pagamento-base",
+      "atendimento"
+    ],
+    "vendas": [
+      "relatorio-vendas",
+      "produto-mais-vendido",
+      "meta-loja",
+      "cupom",
+      "backup-loja"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

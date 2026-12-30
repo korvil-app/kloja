@@ -1,0 +1,12 @@
+{
+  "funcao": "preco-promocao",
+  "categoria": "catalogo",
+  "dona": "K.L",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

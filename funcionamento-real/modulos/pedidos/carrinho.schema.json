@@ -1,0 +1,12 @@
+{
+  "funcao": "carrinho",
+  "categoria": "pedidos",
+  "dona": "K.L",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "funcao": "meta-loja",
+  "categoria": "vendas",
+  "dona": "K.L",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
