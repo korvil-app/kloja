@@ -1,0 +1,1537 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.472172+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 103,
+      "bytes": 95647,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 299,
+      "sha": "806f91284ad8b2425b7724ba57baec80f742de0d",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 261,
+      "sha": "3b455f0bfa4daaa0405254ad2b7c8f4b7381e988",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 802,
+      "sha": "6ed7b1f1140d3327de613d5e713b72b66f8b0d7c",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3542,
+      "sha": "a7fa1e6f588a2a9169e3fe8c6a35a4d10ffbfd18",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 199,
+      "sha": "950ef4f56ab85a265217f2ceacca11e0fbf1ffad",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1234,
+      "sha": "446079b480b1d991f505542a2a2e6d8acdbf13f2",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/buscar-produto.js",
+      "tamanho": 642,
+      "sha": "176ddb7366aa5db34117b67c30c9b7bf1015aabb",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/buscar-produto.py",
+      "tamanho": 395,
+      "sha": "2a3ffc1dcbc0e00a1690dfb963b7901165f63901",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/buscar-produto.schema.json",
+      "tamanho": 182,
+      "sha": "16399e3c31ef75e213875e3fffb28f101c66116f",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/detalhe-produto.js",
+      "tamanho": 647,
+      "sha": "529c312a8e102f7a58387c6ed09a39f2415f45f5",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/detalhe-produto.py",
+      "tamanho": 398,
+      "sha": "5ff7390e8ed5d47877031986c52acb3260d7e445",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/detalhe-produto.schema.json",
+      "tamanho": 183,
+      "sha": "2c46155fd473c3f6739175e29fc0fe44b8d266c3",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/estoque.js",
+      "tamanho": 607,
+      "sha": "fbc5f62e1d5f02787e5622c68b815bf9cbd46815",
+      "dona": "keditor",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/estoque.py",
+      "tamanho": 374,
+      "sha": "c241195f7e2cb04d7d7a7ade2a3cf21d45d8d5ac",
+      "dona": "keditor",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/estoque.schema.json",
+      "tamanho": 175,
+      "sha": "481b1efd7aea9f4c8742f2d30d2f8e2044af69d4",
+      "dona": "keditor",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/listar-produtos.js",
+      "tamanho": 647,
+      "sha": "691bb5d8f59ca7752019f014b483dcdf698599d3",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/listar-produtos.py",
+      "tamanho": 398,
+      "sha": "21d03b73b0a9bebedf56081cd03546453c4641dc",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/listar-produtos.schema.json",
+      "tamanho": 183,
+      "sha": "d6bb18997ce686ac522972ddb68d57111f95fea2",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/preco-promocao.js",
+      "tamanho": 642,
+      "sha": "5b71453f8b86766862bd04ab3f1509c129409287",
+      "dona": "keditor",
+      "combinadas": [
+        "kafortunado",
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/preco-promocao.py",
+      "tamanho": 395,
+      "sha": "0d9c20a24ed0dd673a34517ce3c726a68cab9e49",
+      "dona": "keditor",
+      "combinadas": [
+        "kafortunado",
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/catalogo/preco-promocao.schema.json",
+      "tamanho": 182,
+      "sha": "e168dd2edfab6cc92bed964cfe22e4e8729ad375",
+      "dona": "keditor",
+      "combinadas": [
+        "kafortunado",
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/cancelar-pedido.js",
+      "tamanho": 643,
+      "sha": "080eeca33f81063159ad55b1c1b62ee4ff344bb3",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/cancelar-pedido.py",
+      "tamanho": 396,
+      "sha": "92bc15eb9246ff2b5a2e7404188b44b6b29c8d9f",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/cancelar-pedido.schema.json",
+      "tamanho": 182,
+      "sha": "ce4791c38a7fa0cbbff8d29c35a4a9566011a8c5",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/carrinho.js",
+      "tamanho": 608,
+      "sha": "4baaff753c138877d221e90a846ca91698009bba",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/carrinho.py",
+      "tamanho": 375,
+      "sha": "831efb779239d4d7305092a2be365bcb707b1161",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/carrinho.schema.json",
+      "tamanho": 175,
+      "sha": "0d3cd904d2e254a9058bf757e9d7d154d838daaf",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/fechar-pedido.js",
+      "tamanho": 633,
+      "sha": "57a628638a1a3cf449ee798c39332d690eb61d26",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/fechar-pedido.py",
+      "tamanho": 390,
+      "sha": "10352b22bd27bc055a96e445bba67a479cb4f5fe",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/fechar-pedido.schema.json",
+      "tamanho": 180,
+      "sha": "ca7b98e75a99c8cb23dd6426f692cf24c0908414",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/historico-pedidos.js",
+      "tamanho": 653,
+      "sha": "aaeb338c898b58263c5ea1d111421397861d8e2b",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/historico-pedidos.py",
+      "tamanho": 402,
+      "sha": "4d0fd0ab443f55699f6e217115ae3874eb2e49bc",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/historico-pedidos.schema.json",
+      "tamanho": 184,
+      "sha": "7214fd0322db3d8f6e09a412f2b323e276b76b1b",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/status-pedido.js",
+      "tamanho": 633,
+      "sha": "b25f2d168ba132eedadde8fb214448524132d64a",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/status-pedido.py",
+      "tamanho": 390,
+      "sha": "ea72171f5256f202ae39bde520b686a797b7bb4a",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/pedidos/status-pedido.schema.json",
+      "tamanho": 180,
+      "sha": "86c94608ac776221420fc363c6035f43976e93a9",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/atendimento.js",
+      "tamanho": 623,
+      "sha": "792060cd7931ad814a46516d2a0f08664fe5b61b",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/atendimento.py",
+      "tamanho": 384,
+      "sha": "d0822f73345ba2b2436203b3661876e136c8302a",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/atendimento.schema.json",
+      "tamanho": 178,
+      "sha": "55cdddbfb3a9ee8284194bbd2d934203584db6e8",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/cadastro-cliente.js",
+      "tamanho": 648,
+      "sha": "90468ee2288abf8c1a83752fe4ef316552cfc56a",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/cadastro-cliente.py",
+      "tamanho": 399,
+      "sha": "360b8bc3df91bf5e51fba0546b3e755d30096473",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/cadastro-cliente.schema.json",
+      "tamanho": 183,
+      "sha": "d8d9c781bf6b943129d0f7981919f392f4b6a6fb",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/endereco-entrega.js",
+      "tamanho": 648,
+      "sha": "62c41d475d155d1ad5387ce8a9a3d56e746c825d",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/endereco-entrega.py",
+      "tamanho": 399,
+      "sha": "159a7541cb210a6b22424c19a9b305cfe6e92af3",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/endereco-entrega.schema.json",
+      "tamanho": 183,
+      "sha": "cb2cbf9732892d90db97e539b706068649cec8da",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/frete-base.js",
+      "tamanho": 618,
+      "sha": "b0651c063c57dfc83fdb9ed41ed2abbe5f1bb80a",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/frete-base.py",
+      "tamanho": 381,
+      "sha": "567025fc2aad927cc8149b10765a37f8afb1e95a",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/frete-base.schema.json",
+      "tamanho": 177,
+      "sha": "4f74844aa02fd2cbebe088a35990705c63a4b74e",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/pagamento-base.js",
+      "tamanho": 638,
+      "sha": "f533528417b2a587b728e5fb18e10614f7feb381",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/pagamento-base.py",
+      "tamanho": 393,
+      "sha": "f3a247b47fc1667b74eb760fc98115524a80cd3d",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/cliente/pagamento-base.schema.json",
+      "tamanho": 181,
+      "sha": "2bd8dcb9e605393bdda42cc0eaedcb5a07a8f11c",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/backup-loja.js",
+      "tamanho": 619,
+      "sha": "bd72ff60546b9fc978206084a32c33325669925b",
+      "dona": "alfa",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/backup-loja.py",
+      "tamanho": 382,
+      "sha": "5fde32cb31ead0c54be26b96f31dacdaa2b07736",
+      "dona": "alfa",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/backup-loja.schema.json",
+      "tamanho": 177,
+      "sha": "c953a47f5fbee44ce8527398fa66bf39005d1807",
+      "dona": "alfa",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/cupom.js",
+      "tamanho": 589,
+      "sha": "4bde8c8d901e2898b122f6870f644365d7c47d59",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/cupom.py",
+      "tamanho": 364,
+      "sha": "487eeafb4c025a939872561801e1cfa558220e86",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/cupom.schema.json",
+      "tamanho": 171,
+      "sha": "1a27a9b9266449d8fb70931208dc82e239e9c030",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/meta-loja.js",
+      "tamanho": 609,
+      "sha": "54f69a6ccb1e4247243cacacebd048b2058cad0e",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/meta-loja.py",
+      "tamanho": 376,
+      "sha": "f8b9c5204cbc356a21dc2bb9dee28c35ed65749c",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/meta-loja.schema.json",
+      "tamanho": 175,
+      "sha": "63be299935a08b716a1ee51bd787dacb1851588c",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/produto-mais-vendido.js",
+      "tamanho": 664,
+      "sha": "86c2be9da5a1a2afccd0a55c34eddbfb4a8217b3",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/produto-mais-vendido.py",
+      "tamanho": 409,
+      "sha": "5e37fb5966e0d6df489a7899a96b67704ff13017",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/produto-mais-vendido.schema.json",
+      "tamanho": 186,
+      "sha": "c2eaa5c7e8953dcb9053f8b49d81e40f554ca3d8",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/relatorio-vendas.js",
+      "tamanho": 644,
+      "sha": "ba76c81b8badd42f30120e4862b84c38f2e5818e",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/relatorio-vendas.py",
+      "tamanho": 397,
+      "sha": "f8d6fb424b2cfd8bea65e9eb56de1eef42b97220",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/modulos/vendas/relatorio-vendas.schema.json",
+      "tamanho": 182,
+      "sha": "18ac84d65c99b1d8b3ff378a13c0dc4eb9e664f7",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/catalogo-buscar-produto.md",
+      "tamanho": 163,
+      "sha": "8952a8530757b947f014e9352ae183ddaca58122",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/catalogo-detalhe-produto.md",
+      "tamanho": 165,
+      "sha": "e277f45e4a0d5be5580958686f6fbf5e183a6847",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/catalogo-estoque.md",
+      "tamanho": 149,
+      "sha": "ea031ebcbbe21f394a15f82eeb44e25cef94ba0e",
+      "dona": "keditor",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/catalogo-listar-produtos.md",
+      "tamanho": 165,
+      "sha": "abdb909ed0adced8894dbcacce6befd996bf9662",
+      "dona": "kloja",
+      "combinadas": [
+        "keditor"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/catalogo-preco-promocao.md",
+      "tamanho": 163,
+      "sha": "90494e9464ac851fbffe20e49e2f937014b7e019",
+      "dona": "keditor",
+      "combinadas": [
+        "kafortunado",
+        "kloja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/cliente-atendimento.md",
+      "tamanho": 157,
+      "sha": "82ac79b17084e5dce300ab93c827203459da76e7",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/cliente-cadastro-cliente.md",
+      "tamanho": 167,
+      "sha": "6280191c463abd25f583a7a58861c7160ef879a0",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/cliente-endereco-entrega.md",
+      "tamanho": 167,
+      "sha": "d178490f3e4cc7992992593cc0f939059b6b4115",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/cliente-frete-base.md",
+      "tamanho": 155,
+      "sha": "7258880db7552419206a96803a751bb951b73e1d",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/cliente-pagamento-base.md",
+      "tamanho": 163,
+      "sha": "c2de80baebaa8a3d7ee191b584e37a581c3d4e8c",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/pedidos-cancelar-pedido.md",
+      "tamanho": 165,
+      "sha": "a3e0d7323bec36d306c72ac719c25f99b0112c32",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/pedidos-carrinho.md",
+      "tamanho": 151,
+      "sha": "1fb63473f942070cfdcd925a92be8a8b0c7b452e",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/pedidos-fechar-pedido.md",
+      "tamanho": 161,
+      "sha": "e3aff68305f362d22b2f99504bd3e6a1b8c3d344",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/pedidos-historico-pedidos.md",
+      "tamanho": 169,
+      "sha": "8ab56d3630d545deefe200d228d7f3fbdb1b1f34",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/pedidos-status-pedido.md",
+      "tamanho": 161,
+      "sha": "fc43a03450ecf0ebb874042e0d754474123a58b0",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/vendas-backup-loja.md",
+      "tamanho": 157,
+      "sha": "c55a2fe4cc855168bc1e8c2eb3cfa0e8d0399328",
+      "dona": "alfa",
+      "combinadas": [
+        "kloja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/vendas-cupom.md",
+      "tamanho": 145,
+      "sha": "aa6d745e2edd6906a3dbf1d2aff3e93c55f50522",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/vendas-meta-loja.md",
+      "tamanho": 153,
+      "sha": "791628dd192864d5d2d5a153fadb0a77bf26647c",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/vendas-produto-mais-vendido.md",
+      "tamanho": 175,
+      "sha": "4d90bb09dff9a06749b7a7ec72bcbe8f347d8197",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/testes/vendas-relatorio-vendas.md",
+      "tamanho": 167,
+      "sha": "2eef76826c3492720abb5c9ebdde2809583c4b12",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 831,
+      "sha": "d6a0639ca198a9cc9fb959b408378c25b471ebcd",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12918,
+      "sha": "38a069745375dc0fb412aa42fcde5fc6661ddf81",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4812,
+      "sha": "1a9c602394e22f460ccf797bec92b0b2fcdad4aa",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2418,
+      "sha": "2a3ea2e0b7d863c73a32b3cbab497b2cd99030e1",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12644,
+      "sha": "d699aaedf1f0d2cd7036b6a3e6e19bd507eba973",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12624,
+      "sha": "bb6cc162e4269cb20eeed182e3bc1fec66c09b9e",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "kloja",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 1997,
+      "sha": "9a2aae187d5b19fd19f4f7c93db23af16c45f238",
+      "dona": "kloja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}
